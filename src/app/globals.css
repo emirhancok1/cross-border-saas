@@ -1,27 +1,139 @@
-@tailwind base;
-@tailwind components;
-@tailwind utilities;
-
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
-}
-
-body {
-  color: var(--foreground);
-  background: var(--background);
-  font-family: Arial, Helvetica, sans-serif;
-}
+@import "tailwindcss";
+@import "tw-animate-css";
+@import "shadcn/tailwind.css";
 
 @layer utilities {
   .text-balance {
     text-wrap: balance;
+  }
+}
+
+/* Print-only-element pattern: hide the whole app chrome (sidebar, header,
+   forms) and show just the element with this id — used by report panels
+   that offer a "PDF olarak indir" (print-to-PDF) button. */
+@media print {
+  body * {
+    visibility: hidden;
+  }
+  #printable-report,
+  #printable-report * {
+    visibility: visible;
+  }
+  #printable-report {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+  }
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-popover: var(--popover);
+  --color-popover-foreground: var(--popover-foreground);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-ring: var(--ring);
+  --color-chart-1: var(--chart-1);
+  --color-chart-2: var(--chart-2);
+  --color-chart-3: var(--chart-3);
+  --color-chart-4: var(--chart-4);
+  --color-chart-5: var(--chart-5);
+  --color-sidebar: var(--sidebar);
+  --color-sidebar-foreground: var(--sidebar-foreground);
+  --color-sidebar-primary: var(--sidebar-primary);
+  --color-sidebar-primary-foreground: var(--sidebar-primary-foreground);
+  --color-sidebar-accent: var(--sidebar-accent);
+  --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
+  --color-sidebar-border: var(--sidebar-border);
+  --color-sidebar-ring: var(--sidebar-ring);
+
+  --radius-sm: calc(var(--radius) - 4px);
+  --radius-md: calc(var(--radius) - 2px);
+  --radius-lg: var(--radius);
+  --radius-xl: calc(var(--radius) + 4px);
+
+  --font-sans: var(--font-sans);
+  --font-heading: var(--font-sans);
+}
+
+@layer base {
+  :root {
+    /* Prosp.ai-style dark glassmorphism — the only theme this app ships:
+       near-black navy canvas, translucent slate-900 glass surfaces, and a
+       violet/indigo primary accent. No light mode / no .dark toggle. */
+    --background: #0b0f19;
+    --foreground: oklch(0.929 0.013 255.508);
+    --card: rgb(15 23 42 / 60%);
+    --card-foreground: oklch(0.929 0.013 255.508);
+    --popover: rgb(15 23 42 / 96%);
+    --popover-foreground: oklch(0.929 0.013 255.508);
+    --primary: oklch(0.606 0.25 292.717);
+    --primary-foreground: oklch(0.98 0.003 247.858);
+    --secondary: rgb(30 41 59 / 60%);
+    --secondary-foreground: oklch(0.929 0.013 255.508);
+    --muted: rgb(30 41 59 / 50%);
+    --muted-foreground: oklch(0.704 0.04 256.788);
+    --accent: rgb(30 41 59 / 60%);
+    --accent-foreground: oklch(0.929 0.013 255.508);
+    --destructive: oklch(0.704 0.191 22.216);
+    --border: rgb(30 41 59 / 80%);
+    --input: rgb(30 41 59 / 80%);
+    --ring: oklch(0.606 0.25 292.717 / 50%);
+    --chart-1: #6366f1;
+    --chart-2: #a855f7;
+    --chart-3: #ec4899;
+    --chart-4: #22d3ee;
+    --chart-5: #10b981;
+    --radius: 0.75rem;
+    --sidebar: rgb(9 13 22 / 75%);
+    --sidebar-foreground: oklch(0.929 0.013 255.508);
+    --sidebar-primary: oklch(0.606 0.25 292.717);
+    --sidebar-primary-foreground: oklch(0.98 0.003 247.858);
+    --sidebar-accent: rgb(30 41 59 / 60%);
+    --sidebar-accent-foreground: oklch(0.929 0.013 255.508);
+    --sidebar-border: rgb(30 41 59 / 80%);
+    --sidebar-ring: oklch(0.606 0.25 292.717 / 50%);
+  }
+  * {
+    @apply border-border outline-ring/50;
+  }
+  body {
+    @apply bg-background text-foreground;
+    background-image:
+      radial-gradient(ellipse 80% 50% at 15% -10%, rgb(99 102 241 / 15%), transparent),
+      radial-gradient(ellipse 60% 40% at 100% 0%, rgb(236 72 153 / 10%), transparent);
+    background-attachment: fixed;
+  }
+  html {
+    @apply font-sans;
+  }
+}
+
+@layer components {
+  /* Frosted glass surface for one-off panels that aren't the shared <Card>
+     primitive (which already carries this via bg-card + backdrop-blur-md). */
+  .glass-panel {
+    @apply bg-card backdrop-blur-md;
+  }
+  /* The gradient-filled "do something with AI" button — Enrich, Auto-Reply,
+     Match, etc. */
+  .ai-gradient-btn {
+    @apply bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 text-white shadow-[0_0_15px_rgba(168,85,247,0.4)] transition-shadow hover:shadow-[0_0_24px_rgba(168,85,247,0.55)];
+  }
+  /* Subtle violet outline + glow for smaller inline AI triggers. */
+  .ai-glow-ring {
+    @apply border border-violet-500/30 shadow-[0_0_15px_rgba(168,85,247,0.25)];
   }
 }

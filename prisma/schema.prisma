@@ -1,0 +1,280 @@
+// This is your Prisma schema file,
+// learn more about it in the docs: https://pris.ly/d/prisma-schema
+
+generator client {
+  provider = "prisma-client"
+  output   = "../src/generated/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+}
+
+enum WorkspaceRole {
+  OWNER
+  ADMIN
+  MEMBER
+}
+
+enum LeadStatus {
+  NEW
+  RESEARCHING
+  CONTACTED
+  QUALIFIED
+  CLOSED
+}
+
+enum Country {
+  TR
+  DE
+}
+
+enum InvestmentType {
+  B2B_PARTNERSHIP
+  DISTRIBUTORSHIP
+  COMPANY_ACQUISITION
+  REAL_ESTATE
+}
+
+enum RiskLevel {
+  LOW
+  MEDIUM
+  HIGH
+}
+
+enum OpportunityStatus {
+  ACTIVE
+  MATCHED
+  CLOSED
+}
+
+enum CommunicationType {
+  EMAIL
+  WHATSAPP
+  LINKEDIN
+}
+
+enum CommunicationDirection {
+  INBOUND
+  OUTBOUND
+}
+
+enum Sentiment {
+  POSITIVE
+  NEUTRAL
+  NEGATIVE
+}
+
+model User {
+  id          String            @id @default(cuid())
+  email       String            @unique
+  name        String?
+  createdAt   DateTime          @default(now())
+  updatedAt   DateTime          @updatedAt
+  memberships WorkspaceMember[]
+}
+
+// Top-level tenant boundary. All data (projects, companies, leads) is scoped
+// to a workspace so a single Postgres database can serve many tenants.
+model Workspace {
+  id                      String                  @id @default(cuid())
+  name                    String
+  slug                    String                  @unique
+  createdAt               DateTime                @default(now())
+  updatedAt               DateTime                @updatedAt
+  members                 WorkspaceMember[]
+  projects                Project[]
+  investmentOpportunities InvestmentOpportunity[]
+  companyNeeds            CompanyNeed[]
+  communications          Communication[]
+}
+
+model WorkspaceMember {
+  id          String        @id @default(cuid())
+  role        WorkspaceRole @default(MEMBER)
+  userId      String
+  user        User          @relation(fields: [userId], references: [id], onDelete: Cascade)
+  workspaceId String
+  workspace   Workspace     @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime      @default(now())
+
+  @@unique([userId, workspaceId])
+  @@index([workspaceId])
+}
+
+model Project {
+  id          String    @id @default(cuid())
+  name        String
+  description String?
+  workspaceId String
+  workspace   Workspace @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  companies   Company[]
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+
+  @@index([workspaceId])
+}
+
+model Company {
+  id                      String                  @id @default(cuid())
+  name                    String
+  domain                  String?
+  industry                String?
+  country                 Country?
+  employeeRange           String?
+  projectId               String
+  project                 Project                 @relation(fields: [projectId], references: [id], onDelete: Cascade)
+  leads                   Lead[]
+  investmentOpportunities InvestmentOpportunity[]
+  needs                   CompanyNeed[]
+  createdAt               DateTime                @default(now())
+  updatedAt               DateTime                @updatedAt
+
+  @@index([projectId])
+}
+
+model Lead {
+  id             String          @id @default(cuid())
+  firstName      String
+  lastName       String?
+  email          String?
+  phone          String?
+  status         LeadStatus      @default(NEW)
+  position       Int             @default(0)
+  companyId      String
+  company        Company         @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  aiAnalyses     AiAnalysis[]
+  communications Communication[]
+  createdAt      DateTime        @default(now())
+  updatedAt      DateTime        @updatedAt
+
+  @@index([companyId])
+  @@index([status])
+}
+
+// A single logged email/WhatsApp/LinkedIn message in a lead's
+// communication history, with AI-assessable sentiment.
+model Communication {
+  id          String                 @id @default(cuid())
+  leadId      String
+  lead        Lead                   @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  type        CommunicationType
+  direction   CommunicationDirection
+  content     String
+  sentiment   Sentiment
+  workspaceId String
+  workspace   Workspace              @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  createdAt   DateTime               @default(now())
+
+  @@index([leadId])
+  @@index([workspaceId])
+}
+
+// One row per "AI Enriched Research" run — a history log rather than a
+// single cached result, so past analyses stay auditable as a lead evolves.
+model AiAnalysis {
+  id                String   @id @default(cuid())
+  leadId            String
+  lead              Lead     @relation(fields: [leadId], references: [id], onDelete: Cascade)
+  score             Int
+  summary           String
+  recommendedAction String
+  outreachMessageTr String
+  outreachMessageDe String
+  outreachMessageEn String
+  createdAt         DateTime @default(now())
+
+  @@index([leadId])
+  @@map("AI_Analysis")
+}
+
+// A listed opportunity (B2B partnership, distributorship, company
+// acquisition, or real estate) in the Turkey-Germany investment board.
+// Not every opportunity is tied to a specific portfolio company — companyId
+// is optional (e.g. a standalone real estate listing).
+model InvestmentOpportunity {
+  id                 String            @id @default(cuid())
+  title              String
+  type               InvestmentType
+  country            Country
+  sector             String
+  price              Decimal           @db.Decimal(14, 2)
+  estimatedReturnPct Decimal           @db.Decimal(5, 2)
+  riskLevel          RiskLevel
+  location           String
+  status             OpportunityStatus @default(ACTIVE)
+  workspaceId        String
+  workspace          Workspace         @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  companyId          String?
+  company            Company?          @relation(fields: [companyId], references: [id], onDelete: SetNull)
+  matches            NeedMatch[]
+  reports            FinancialReport[]
+  createdAt          DateTime          @default(now())
+  updatedAt          DateTime          @updatedAt
+
+  @@index([workspaceId])
+  @@index([companyId])
+  @@index([status])
+}
+
+// One row per "AI Financial/Regional Assessment Report" run for an
+// InvestmentOpportunity — a history log (like AiAnalysis) so past reports
+// stay auditable; the UI shows the latest by default.
+model FinancialReport {
+  id                      String                @id @default(cuid())
+  investmentOpportunityId String
+  investmentOpportunity   InvestmentOpportunity @relation(fields: [investmentOpportunityId], references: [id], onDelete: Cascade)
+  regionalAdvantages      String
+  roiAssessment           String
+  summaryTr               String
+  summaryDe               String
+  summaryEn               String
+  createdAt               DateTime              @default(now())
+
+  @@index([investmentOpportunityId])
+}
+
+// A need/requirement card a company is looking to fill (e.g. "Almanya'da
+// Lojistik Depo Arayışı") — the demand-side counterpart to
+// InvestmentOpportunity, always tied to the company that has the need.
+model CompanyNeed {
+  id            String      @id @default(cuid())
+  title         String
+  targetCountry Country
+  sector        String
+  budgetMin     Decimal     @db.Decimal(14, 2)
+  budgetMax     Decimal     @db.Decimal(14, 2)
+  details       String?
+  workspaceId   String
+  workspace     Workspace   @relation(fields: [workspaceId], references: [id], onDelete: Cascade)
+  companyId     String
+  company       Company     @relation(fields: [companyId], references: [id], onDelete: Cascade)
+  matches       NeedMatch[]
+  createdAt     DateTime    @default(now())
+  updatedAt     DateTime    @updatedAt
+
+  @@index([workspaceId])
+  @@index([companyId])
+}
+
+// AI-generated match between a CompanyNeed and an InvestmentOpportunity.
+// Represents the current best-known match set for a need — re-running the
+// match replaces prior rows for that need rather than accumulating history.
+model NeedMatch {
+  id                      String                @id @default(cuid())
+  needId                  String
+  need                    CompanyNeed           @relation(fields: [needId], references: [id], onDelete: Cascade)
+  investmentOpportunityId String
+  investmentOpportunity   InvestmentOpportunity @relation(fields: [investmentOpportunityId], references: [id], onDelete: Cascade)
+  matchScore              Int
+  matchReasoningTr        String
+  matchReasoningDe        String
+  matchReasoningEn        String
+  potentialRisks          String
+  actionPlan              String
+  createdAt               DateTime              @default(now())
+
+  @@unique([needId, investmentOpportunityId])
+  @@index([needId])
+  @@index([investmentOpportunityId])
+}
