@@ -3,6 +3,7 @@ import { NextResponse } from "next/server"
 import { z } from "zod"
 
 import { analyzeLead } from "@/lib/ai"
+import { consumeAiCredit, InsufficientCreditsError, requireAiCredit } from "@/lib/credits"
 import { prisma } from "@/lib/prisma"
 
 export const runtime = "nodejs"
@@ -25,6 +26,8 @@ export async function POST(request: Request) {
   const { leadId } = parsed.data
 
   try {
+    const workspace = await requireAiCredit()
+
     const lead = await prisma.lead.findUnique({
       where: { id: leadId },
       include: { company: true },
@@ -71,6 +74,8 @@ export async function POST(request: Request) {
       }),
     ])
 
+    await consumeAiCredit(workspace.id)
+
     return NextResponse.json({
       analysis: {
         id: analysis.id,
@@ -89,6 +94,16 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("AI analysis failed:", error)
 
+    if (error instanceof InsufficientCreditsError) {
+      return NextResponse.json(
+        {
+          error: "Krediniz bitti, paketinizi yükseltin.",
+          code: "INSUFFICIENT_CREDITS",
+          creditType: error.creditType,
+        },
+        { status: 402 }
+      )
+    }
     if (error instanceof Anthropic.AuthenticationError) {
       return NextResponse.json(
         { error: "Invalid or missing ANTHROPIC_API_KEY on the server." },

@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Plus } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -15,11 +16,12 @@ import {
 import { DeleteEntityButton } from "@/components/dashboard/delete-entity-button"
 import { deleteLead } from "@/lib/actions/leads"
 import { prisma } from "@/lib/prisma"
-import { leadStatusLabels } from "@/lib/validations"
 
 export const dynamic = "force-dynamic"
 
 export default async function LeadsPage() {
+  const t = await getTranslations("Leads")
+  const tCommon = await getTranslations("Common")
   const leads = await prisma.lead.findMany({
     include: { company: true },
     orderBy: { createdAt: "desc" },
@@ -29,21 +31,19 @@ export default async function LeadsPage() {
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold">Leads</h1>
-          <p className="text-sm text-muted-foreground">
-            Leads captured for companies in this workspace.
-          </p>
+          <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         </div>
         <Button nativeButton={false} render={<Link href="/dashboard/leads/new" />}>
           <Plus />
-          New lead
+          {t("newButton")}
         </Button>
       </div>
 
       {leads.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center text-sm text-muted-foreground">
-            No leads yet.
+            {t("empty")}
           </CardContent>
         </Card>
       ) : (
@@ -51,10 +51,10 @@ export default async function LeadsPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Company</TableHead>
-                <TableHead>Email</TableHead>
-                <TableHead>Status</TableHead>
+                <TableHead>{t("table.name")}</TableHead>
+                <TableHead>{t("table.company")}</TableHead>
+                <TableHead>{t("table.email")}</TableHead>
+                <TableHead>{t("table.status")}</TableHead>
                 <TableHead className="w-0" />
               </TableRow>
             </TableHeader>
@@ -72,7 +72,7 @@ export default async function LeadsPage() {
                   </TableCell>
                   <TableCell>
                     <Badge variant="secondary">
-                      {leadStatusLabels[lead.status]}
+                      {tCommon(`leadStatus.${lead.status}`)}
                     </Badge>
                   </TableCell>
                   <TableCell>
@@ -83,7 +83,7 @@ export default async function LeadsPage() {
                         nativeButton={false}
                         render={<Link href={`/dashboard/leads/${lead.id}/edit`} />}
                       >
-                        Edit
+                        {tCommon("edit")}
                       </Button>
                       <DeleteEntityButton
                         entityLabel={`${lead.firstName} ${lead.lastName ?? ""}`.trim()}

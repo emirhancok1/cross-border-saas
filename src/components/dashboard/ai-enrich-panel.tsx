@@ -2,6 +2,7 @@
 
 import { useState } from "react"
 import { useRouter } from "next/navigation"
+import { useLocale, useTranslations } from "next-intl"
 import { Check, Copy, Loader2, Sparkles } from "lucide-react"
 import { toast } from "sonner"
 
@@ -15,6 +16,9 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { InsufficientCreditsDialog } from "@/components/dashboard/insufficient-credits-dialog"
+import { toIntlLocale } from "@/i18n/date-format"
+import { isLocale } from "@/i18n/locales"
 import { cn } from "@/lib/utils"
 
 type AnalysisResult = {
@@ -71,11 +75,15 @@ export function AiEnrichPanel({
   leadId: string
   cached: CachedAnalysis
 }) {
+  const t = useTranslations("AiEnrich")
+  const localeValue = useLocale()
+  const intlLocale = toIntlLocale(isLocale(localeValue) ? localeValue : "tr")
   const router = useRouter()
   const [isLoading, setIsLoading] = useState(false)
   const [result, setResult] = useState<AnalysisResult | null>(fromCached(cached))
   const [analyzedAt, setAnalyzedAt] = useState<Date | null>(cached?.createdAt ?? null)
   const [copiedKey, setCopiedKey] = useState<string | null>(null)
+  const [showCreditsDialog, setShowCreditsDialog] = useState(false)
 
   async function runAnalysis() {
     setIsLoading(true)
@@ -88,19 +96,23 @@ export function AiEnrichPanel({
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.error ?? "AI analizi başarısız oldu.")
+        if (data.code === "INSUFFICIENT_CREDITS") {
+          setShowCreditsDialog(true)
+          return
+        }
+        throw new Error(data.error ?? t("toastFailed"))
       }
 
       setResult(data.analysis)
       setAnalyzedAt(new Date(data.analysis.createdAt))
       toast.success(
         data.lead?.status
-          ? `AI analizi tamamlandı — durum artık ${data.lead.status}`
-          : "AI analizi tamamlandı"
+          ? t("toastSuccessWithStatus", { status: data.lead.status })
+          : t("toastSuccess")
       )
       router.refresh()
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "AI analizi başarısız oldu.")
+      toast.error(error instanceof Error ? error.message : t("toastFailed"))
     } finally {
       setIsLoading(false)
     }
@@ -112,20 +124,21 @@ export function AiEnrichPanel({
       setCopiedKey(key)
       setTimeout(() => setCopiedKey((current) => (current === key ? null : current)), 1500)
     } catch {
-      toast.error("Panoya kopyalanamadı.")
+      toast.error(t("copyFailed"))
     }
   }
 
   return (
     <Card>
+      <InsufficientCreditsDialog
+        open={showCreditsDialog}
+        onOpenChange={setShowCreditsDialog}
+      />
       <CardHeader>
         <div className="flex items-center justify-between gap-4">
           <div>
-            <CardTitle>AI Enriched Research</CardTitle>
-            <CardDescription>
-              B2B uyumluluk skoru, özet analiz ve 3 dilde ilk temas mesajı
-              taslağı oluşturur.
-            </CardDescription>
+            <CardTitle>{t("cardTitle")}</CardTitle>
+            <CardDescription>{t("cardDescription")}</CardDescription>
           </div>
           <Button
             onClick={runAnalysis}
@@ -133,7 +146,7 @@ export function AiEnrichPanel({
             className="ai-gradient-btn border-0"
           >
             {isLoading ? <Loader2 className="animate-spin" /> : <Sparkles />}
-            AI ile Analiz Et &amp; Skorla
+            {t("runButton")}
           </Button>
         </div>
       </CardHeader>
@@ -148,23 +161,23 @@ export function AiEnrichPanel({
             >
               {result.score}
             </Badge>
-            <span className="text-sm font-medium">B2B Uygunluk Skoru</span>
+            <span className="text-sm font-medium">{t("scoreLabel")}</span>
           </div>
 
           <div className="flex flex-col gap-2">
-            <span className="text-sm font-medium">AI Özet</span>
+            <span className="text-sm font-medium">{t("summaryLabel")}</span>
             <p className="text-sm text-muted-foreground">{result.summary}</p>
           </div>
 
           <div className="rounded-lg border bg-muted/30 p-3">
-            <span className="text-sm font-medium">Önerilen Aksiyon</span>
+            <span className="text-sm font-medium">{t("actionLabel")}</span>
             <p className="mt-1 text-sm text-muted-foreground">
               {result.recommendedAction}
             </p>
           </div>
 
           <div className="flex flex-col gap-2">
-            <span className="text-sm font-medium">İlk Temas Mesajı Taslakları</span>
+            <span className="text-sm font-medium">{t("draftsLabel")}</span>
             <Tabs defaultValue="tr">
               <TabsList>
                 {languages.map((language) => (
@@ -191,7 +204,7 @@ export function AiEnrichPanel({
                     }
                   >
                     {copiedKey === language.key ? <Check /> : <Copy />}
-                    {copiedKey === language.key ? "Kopyalandı" : "Kopyala"}
+                    {copiedKey === language.key ? t("copiedButton") : t("copyButton")}
                   </Button>
                 </TabsContent>
               ))}
@@ -200,7 +213,7 @@ export function AiEnrichPanel({
 
           {analyzedAt && (
             <p className="text-xs text-muted-foreground">
-              Son analiz {analyzedAt.toLocaleString("tr-TR")}
+              {t("lastAnalyzed", { date: analyzedAt.toLocaleString(intlLocale) })}
             </p>
           )}
         </CardContent>

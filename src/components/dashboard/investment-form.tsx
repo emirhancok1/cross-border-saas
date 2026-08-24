@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { getTranslations } from "next-intl/server"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -12,13 +13,9 @@ import { Label } from "@/components/ui/label"
 import { LabeledSelect } from "@/components/dashboard/labeled-select"
 import {
   countries,
-  countryLabels,
   investmentTypes,
-  investmentTypeLabels,
   opportunityStatuses,
-  opportunityStatusLabels,
   riskLevels,
-  riskLevelLabels,
 } from "@/lib/validations"
 
 type CompanyOption = { id: string; name: string }
@@ -35,7 +32,7 @@ type InvestmentOpportunity = {
   companyId: string | null
 }
 
-export function InvestmentForm({
+export async function InvestmentForm({
   action,
   companies,
   investment,
@@ -46,11 +43,14 @@ export function InvestmentForm({
   investment?: InvestmentOpportunity
   error?: string
 }) {
+  const t = await getTranslations("Investments.form")
+  const tCommon = await getTranslations("Common")
+
   return (
     <Card className="max-w-xl">
       <CardHeader>
         <CardTitle>
-          {investment ? "Edit investment opportunity" : "New investment / real estate"}
+          {investment ? t("editTitle") : t("newTitle")}
         </CardTitle>
       </CardHeader>
       <CardContent>
@@ -61,61 +61,61 @@ export function InvestmentForm({
         )}
         <form action={action} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="title">Başlık</Label>
+            <Label htmlFor="title">{t("titleLabel")}</Label>
             <Input
               id="title"
               name="title"
               required
               defaultValue={investment?.title}
-              placeholder="Bayerische Maschinenbau - Distribütörlük Fırsatı"
+              placeholder={t("titlePlaceholder")}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="flex flex-col gap-2">
-              <Label htmlFor="type">Yatırım Türü</Label>
+              <Label htmlFor="type">{t("type")}</Label>
               <LabeledSelect
                 id="type"
                 name="type"
                 required
                 defaultValue={investment?.type}
-                placeholder="Tür seçin"
+                placeholder={t("typePlaceholder")}
                 options={investmentTypes.map((type) => ({
                   value: type,
-                  label: investmentTypeLabels[type],
+                  label: tCommon(`investmentType.${type}`),
                 }))}
               />
             </div>
             <div className="flex flex-col gap-2">
-              <Label htmlFor="country">Ülke</Label>
+              <Label htmlFor="country">{t("country")}</Label>
               <LabeledSelect
                 id="country"
                 name="country"
                 required
                 defaultValue={investment?.country}
-                placeholder="Ülke seçin"
+                placeholder={t("countryPlaceholder")}
                 options={countries.map((country) => ({
                   value: country,
-                  label: countryLabels[country],
+                  label: tCommon(`country.${country}`),
                 }))}
               />
             </div>
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="sector">Sektör</Label>
+            <Label htmlFor="sector">{t("sector")}</Label>
             <Input
               id="sector"
               name="sector"
               required
               defaultValue={investment?.sector}
-              placeholder="Makine İmalatı"
+              placeholder={t("sectorPlaceholder")}
             />
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="flex flex-col gap-2">
-              <Label htmlFor="price">Fiyat</Label>
+              <Label htmlFor="price">{t("price")}</Label>
               <Input
                 id="price"
                 name="price"
@@ -129,7 +129,7 @@ export function InvestmentForm({
             </div>
             <div className="flex flex-col gap-2">
               <Label htmlFor="estimatedReturnPct">
-                Tahmini Kira/Getiri (%)
+                {t("estimatedReturn")}
               </Label>
               <Input
                 id="estimatedReturnPct"
@@ -146,55 +146,55 @@ export function InvestmentForm({
 
           <div className="grid grid-cols-2 gap-4">
             <div className="flex flex-col gap-2">
-              <Label htmlFor="riskLevel">Risk Analizi</Label>
+              <Label htmlFor="riskLevel">{t("riskLevel")}</Label>
               <LabeledSelect
                 id="riskLevel"
                 name="riskLevel"
                 required
                 defaultValue={investment?.riskLevel}
-                placeholder="Risk seviyesi seçin"
+                placeholder={t("riskLevelPlaceholder")}
                 options={riskLevels.map((risk) => ({
                   value: risk,
-                  label: riskLevelLabels[risk],
+                  label: tCommon(`riskLevel.${risk}`),
                 }))}
               />
             </div>
             <div className="flex flex-col gap-2">
-              <Label htmlFor="status">Durum</Label>
+              <Label htmlFor="status">{t("status")}</Label>
               <LabeledSelect
                 id="status"
                 name="status"
                 required
                 defaultValue={investment?.status ?? "ACTIVE"}
-                placeholder="Durum seçin"
+                placeholder={t("statusPlaceholder")}
                 options={opportunityStatuses.map((status) => ({
                   value: status,
-                  label: opportunityStatusLabels[status],
+                  label: tCommon(`opportunityStatus.${status}`),
                 }))}
               />
             </div>
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="location">Bölge / Lokasyon</Label>
+            <Label htmlFor="location">{t("location")}</Label>
             <Input
               id="location"
               name="location"
               required
               defaultValue={investment?.location}
-              placeholder="Münih, Bavyera"
+              placeholder={t("locationPlaceholder")}
             />
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="companyId">İlişkili Şirket (opsiyonel)</Label>
+            <Label htmlFor="companyId">{t("company")}</Label>
             <LabeledSelect
               id="companyId"
               name="companyId"
               defaultValue={investment?.companyId ?? "none"}
-              placeholder="Şirket seçin"
+              placeholder={t("companyPlaceholder")}
               options={[
-                { value: "none", label: "Şirket yok (bağımsız fırsat)" },
+                { value: "none", label: t("companyNone") },
                 ...companies.map((company) => ({
                   value: company.id,
                   label: company.name,
@@ -209,10 +209,10 @@ export function InvestmentForm({
               nativeButton={false}
               render={<Link href="/dashboard/investments" />}
             >
-              Cancel
+              {tCommon("cancel")}
             </Button>
             <Button type="submit">
-              {investment ? "Save changes" : "Create opportunity"}
+              {investment ? t("saveButton") : t("createButton")}
             </Button>
           </div>
         </form>

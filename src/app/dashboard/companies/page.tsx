@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Plus } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -18,6 +19,8 @@ import { prisma } from "@/lib/prisma"
 export const dynamic = "force-dynamic"
 
 export default async function CompaniesPage() {
+  const t = await getTranslations("Companies")
+  const tCommon = await getTranslations("Common")
   const companies = await prisma.company.findMany({
     include: { project: true, _count: { select: { leads: true } } },
     orderBy: { createdAt: "desc" },
@@ -27,21 +30,19 @@ export default async function CompaniesPage() {
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold">Companies</h1>
-          <p className="text-sm text-muted-foreground">
-            Companies tracked across this workspace&apos;s projects.
-          </p>
+          <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         </div>
         <Button nativeButton={false} render={<Link href="/dashboard/companies/new" />}>
           <Plus />
-          New company
+          {t("newButton")}
         </Button>
       </div>
 
       {companies.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center text-sm text-muted-foreground">
-            No companies yet.
+            {t("empty")}
           </CardContent>
         </Card>
       ) : (
@@ -49,11 +50,11 @@ export default async function CompaniesPage() {
           <Table>
             <TableHeader>
               <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Domain</TableHead>
-                <TableHead>Industry</TableHead>
-                <TableHead>Project</TableHead>
-                <TableHead>Leads</TableHead>
+                <TableHead>{t("table.name")}</TableHead>
+                <TableHead>{t("table.domain")}</TableHead>
+                <TableHead>{t("table.industry")}</TableHead>
+                <TableHead>{t("table.project")}</TableHead>
+                <TableHead>{t("table.leads")}</TableHead>
                 <TableHead className="w-0" />
               </TableRow>
             </TableHeader>
@@ -85,7 +86,7 @@ export default async function CompaniesPage() {
                           <Link href={`/dashboard/companies/${company.id}/edit`} />
                         }
                       >
-                        Edit
+                        {tCommon("edit")}
                       </Button>
                       <DeleteEntityButton
                         entityLabel={company.name}

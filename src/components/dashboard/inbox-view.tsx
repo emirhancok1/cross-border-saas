@@ -2,6 +2,7 @@
 
 import { useMemo, useState, useTransition } from "react"
 import Link from "next/link"
+import { useLocale, useTranslations } from "next-intl"
 import {
   Briefcase,
   Building2,
@@ -28,16 +29,14 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 import { Textarea } from "@/components/ui/textarea"
 import { CircularScoreMeter } from "@/components/dashboard/circular-score-meter"
 import { LabeledSelect } from "@/components/dashboard/labeled-select"
+import { toIntlLocale } from "@/i18n/date-format"
+import { isLocale } from "@/i18n/locales"
 import { cn } from "@/lib/utils"
 import { createCommunication } from "@/lib/actions/communications"
 import {
-  communicationTypeLabels,
   communicationTypes,
   leadStatuses,
-  leadStatusLabels,
-  replyLanguageLabels,
   replyLanguages,
-  sentimentLabels,
 } from "@/lib/validations"
 
 type CommunicationType = (typeof communicationTypes)[number]
@@ -102,14 +101,8 @@ const statusChipClass: Record<LeadStatus, string> = {
 }
 
 const countryFlags: Record<Country, string> = { TR: "🇹🇷", DE: "🇩🇪" }
-const countryLabels: Record<Country, string> = { TR: "Türkiye", DE: "Almanya" }
 
-const filterTabs: { value: "ALL" | CommunicationType; label: string }[] = [
-  { value: "ALL", label: "Tüm Mesajlar" },
-  { value: "EMAIL", label: "E-posta" },
-  { value: "WHATSAPP", label: "WhatsApp" },
-  { value: "LINKEDIN", label: "LinkedIn" },
-]
+const filterValues: ("ALL" | CommunicationType)[] = ["ALL", "EMAIL", "WHATSAPP", "LINKEDIN"]
 
 const summaryLanguages: { key: "tr" | "de" | "en"; label: string }[] = [
   { key: "tr", label: "TR" },
@@ -117,38 +110,15 @@ const summaryLanguages: { key: "tr" | "de" | "en"; label: string }[] = [
   { key: "en", label: "EN" },
 ]
 
+type QuickActionKey = "quote-de" | "meeting" | "objection"
+
 type QuickAction = {
-  key: string
+  key: QuickActionKey
   label: string
   icon: typeof FileText
   instruction: string
   forceLanguage?: ReplyLanguage
 }
-
-const quickActions: QuickAction[] = [
-  {
-    key: "quote-de",
-    label: "Almanca Teklif Taslağı Hazırla",
-    icon: FileText,
-    instruction:
-      "Write this as a formal price quote / commercial offer draft based on the conversation so far. If exact pricing hasn't been discussed yet, include a clear placeholder for it.",
-    forceLanguage: "de",
-  },
-  {
-    key: "meeting",
-    label: "Toplantı İste",
-    icon: Calendar,
-    instruction:
-      "Propose a follow-up meeting or call with the customer and ask for their availability.",
-  },
-  {
-    key: "objection",
-    label: "İtirazı Yanıtla",
-    icon: MessageSquareWarning,
-    instruction:
-      "Identify the customer's most recent objection, hesitation, or concern in the conversation and address it convincingly and reassuringly.",
-  },
-]
 
 function sentimentDotClass(sentiment: InboxMessage["sentiment"]) {
   if (sentiment === "POSITIVE") return "bg-emerald-400 shadow-[0_0_6px_rgba(16,185,129,0.8)]"
@@ -168,20 +138,6 @@ function initials(firstName: string, lastName: string | null) {
   return (first + last).toUpperCase() || "?"
 }
 
-function shortDate(date: Date) {
-  return date.toLocaleDateString("tr-TR", { day: "2-digit", month: "2-digit" })
-}
-
-function fullDateTime(date: Date) {
-  return date.toLocaleString("tr-TR", {
-    day: "2-digit",
-    month: "2-digit",
-    year: "numeric",
-    hour: "2-digit",
-    minute: "2-digit",
-  })
-}
-
 function whatsappHref(phone: string) {
   return `https://wa.me/${phone.replace(/[^\d]/g, "")}`
 }
@@ -194,6 +150,58 @@ type IncomingAnalysis = {
 }
 
 export function InboxView({ leads }: { leads: InboxLead[] }) {
+  const t = useTranslations("Inbox")
+  const tCommon = useTranslations("Common")
+  const localeValue = useLocale()
+  const intlLocale = toIntlLocale(isLocale(localeValue) ? localeValue : "tr")
+
+  function shortDate(date: Date) {
+    return date.toLocaleDateString(intlLocale, { day: "2-digit", month: "2-digit" })
+  }
+
+  function fullDateTime(date: Date) {
+    return date.toLocaleString(intlLocale, {
+      day: "2-digit",
+      month: "2-digit",
+      year: "numeric",
+      hour: "2-digit",
+      minute: "2-digit",
+    })
+  }
+
+  const filterTabs = filterValues.map((value) => ({
+    value,
+    label: value === "ALL" ? t("filterAll") : tCommon(`communicationType.${value}`),
+  }))
+
+  const quickActions: QuickAction[] = useMemo(
+    () => [
+      {
+        key: "quote-de",
+        label: t("quickActions.quoteDe"),
+        icon: FileText,
+        instruction:
+          "Write this as a formal price quote / commercial offer draft based on the conversation so far. If exact pricing hasn't been discussed yet, include a clear placeholder for it.",
+        forceLanguage: "de",
+      },
+      {
+        key: "meeting",
+        label: t("quickActions.meeting"),
+        icon: Calendar,
+        instruction:
+          "Propose a follow-up meeting or call with the customer and ask for their availability.",
+      },
+      {
+        key: "objection",
+        label: t("quickActions.objection"),
+        icon: MessageSquareWarning,
+        instruction:
+          "Identify the customer's most recent objection, hesitation, or concern in the conversation and address it convincingly and reassuringly.",
+      },
+    ],
+    [t]
+  )
+
   const [localLeads, setLocalLeads] = useState(leads)
   const [selectedLeadId, setSelectedLeadId] = useState<string | null>(
     leads[0]?.id ?? null
@@ -206,7 +214,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
   const [isDrafting, setIsDrafting] = useState(false)
   const [analyzingMessageId, setAnalyzingMessageId] = useState<string | null>(null)
   const [analysis, setAnalysis] = useState<IncomingAnalysis | null>(null)
-  const [activeQuickAction, setActiveQuickAction] = useState<string | null>(null)
+  const [activeQuickAction, setActiveQuickAction] = useState<QuickActionKey | null>(null)
 
   const aiBusy = isDrafting || analyzingMessageId !== null || activeQuickAction !== null
 
@@ -250,7 +258,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
       })
 
       if (result.error || !result.communication) {
-        toast.error(result.error ?? "Mesaj gönderilemedi.")
+        toast.error(result.error ?? t("toasts.messageSendFailed"))
         return
       }
 
@@ -271,7 +279,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
         )
       )
       setContent("")
-      toast.success("Mesaj gönderildi")
+      toast.success(t("toasts.messageSent"))
     })
   }
 
@@ -285,13 +293,13 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.error ?? "Yanıt taslağı oluşturulamadı.")
+        throw new Error(data.error ?? t("toasts.draftFailed"))
       }
 
       setContent(data.draft)
       toast.success(successMessage)
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Yanıt taslağı oluşturulamadı.")
+      toast.error(error instanceof Error ? error.message : t("toasts.draftFailed"))
     }
   }
 
@@ -300,7 +308,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
     setIsDrafting(true)
     await requestDraft(
       { leadId: selectedLead.id, language },
-      "AI yanıt taslağı oluşturuldu"
+      t("toasts.draftGenerated")
     )
     setIsDrafting(false)
   }
@@ -314,7 +322,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
         language: action.forceLanguage ?? language,
         instruction: action.instruction,
       },
-      "AI taslağı oluşturuldu"
+      t("toasts.quickActionGenerated")
     )
     setActiveQuickAction(null)
   }
@@ -331,7 +339,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.error ?? "Mesaj analiz edilemedi.")
+        throw new Error(data.error ?? t("toasts.analysisFailed"))
       }
 
       setLocalLeads((current) =>
@@ -355,9 +363,9 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
         suggestedNextAction: data.suggestedNextAction,
       })
       setContent(data.suggestedReply)
-      toast.success("Mesaj analiz edildi")
+      toast.success(t("toasts.analysisComplete"))
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Mesaj analiz edilemedi.")
+      toast.error(error instanceof Error ? error.message : t("toasts.analysisFailed"))
     } finally {
       setAnalyzingMessageId(null)
     }
@@ -387,7 +395,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
         <ScrollArea className="flex-1">
           {conversations.length === 0 ? (
             <p className="p-4 text-center text-sm text-muted-foreground">
-              Bu filtreyle eşleşen mesaj yok.
+              {t("emptyConversations")}
             </p>
           ) : (
             <div className="flex flex-col">
@@ -428,17 +436,17 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
                         )}
                       >
                         <TypeIcon className="size-2.5" />
-                        {communicationTypeLabels[last.type]}
+                        {tCommon(`communicationType.${last.type}`)}
                       </span>
                       <span
                         className={cn(
                           "size-1.5 shrink-0 rounded-full",
                           sentimentDotClass(last.sentiment)
                         )}
-                        title={sentimentLabels[last.sentiment]}
+                        title={tCommon(`sentiment.${last.sentiment}`)}
                       />
                       <p className="truncate text-xs text-muted-foreground">
-                        {last.direction === "OUTBOUND" ? "Sen: " : ""}
+                        {last.direction === "OUTBOUND" ? t("sentPrefix") : ""}
                         {last.content}
                       </p>
                       {isUnread && (
@@ -503,7 +511,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
                             "size-1.5 rounded-full",
                             sentimentDotClass(message.sentiment)
                           )}
-                          title={sentimentLabels[message.sentiment]}
+                          title={tCommon(`sentiment.${message.sentiment}`)}
                         />
                         <span>{fullDateTime(message.createdAt)}</span>
                         {!isOutbound && (
@@ -518,7 +526,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
                             ) : (
                               <Sparkles className="size-3" />
                             )}
-                            AI ile Analiz Et
+                            {t("analyzeButton")}
                           </button>
                         )}
                       </div>
@@ -536,7 +544,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
                       <span className="flex size-6 items-center justify-center rounded-full bg-gradient-to-br from-indigo-500 to-pink-500 text-white shadow-[0_0_10px_rgba(168,85,247,0.6)]">
                         <Sparkles className="size-3.5" />
                       </span>
-                      <span className="text-sm font-semibold">AI Insights</span>
+                      <span className="text-sm font-semibold">{t("aiInsightsTitle")}</span>
                     </div>
                     <span
                       className={cn(
@@ -544,7 +552,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
                         sentimentBadgeClass(analysis.sentiment)
                       )}
                     >
-                      {sentimentLabels[analysis.sentiment]}
+                      {tCommon(`sentiment.${analysis.sentiment}`)}
                     </span>
                   </div>
                   <p className="text-sm text-muted-foreground">{analysis.summary}</p>
@@ -582,7 +590,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
               <Textarea
                 value={content}
                 onChange={(event) => setContent(event.target.value)}
-                placeholder="Mesajınızı yazın…"
+                placeholder={t("composerPlaceholder")}
                 className="min-h-20 bg-slate-900/50"
               />
               <div className="flex flex-wrap items-center justify-between gap-2">
@@ -591,11 +599,11 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
                     id="send-type"
                     name="sendType"
                     value={sendType}
-                    placeholder="Kanal"
+                    placeholder={t("channelPlaceholder")}
                     className="w-28"
                     options={communicationTypes.map((type) => ({
                       value: type,
-                      label: communicationTypeLabels[type],
+                      label: tCommon(`communicationType.${type}`),
                     }))}
                     onValueChange={(value) => {
                       if (value) setSendType(value as CommunicationType)
@@ -605,11 +613,11 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
                     id="reply-language"
                     name="replyLanguage"
                     value={language}
-                    placeholder="Dil"
+                    placeholder={t("languagePlaceholder")}
                     className="w-24"
                     options={replyLanguages.map((lang) => ({
                       value: lang,
-                      label: replyLanguageLabels[lang],
+                      label: tCommon(`replyLanguage.${lang}`),
                     }))}
                     onValueChange={(value) => {
                       if (value) setLanguage(value as ReplyLanguage)
@@ -626,19 +634,19 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
                     ) : (
                       <Sparkles />
                     )}
-                    AI ile Yanıt Taslağı Oluştur
+                    {t("generateDraftButton")}
                   </Button>
                 </div>
                 <Button onClick={handleSend} disabled={isSending || !content.trim()}>
                   {isSending ? <Loader2 className="animate-spin" /> : <Send />}
-                  Gönder
+                  {t("sendButton")}
                 </Button>
               </div>
             </div>
           </>
         ) : (
           <div className="flex flex-1 items-center justify-center text-sm text-muted-foreground">
-            Görüntülemek için sol taraftan bir konuşma seçin.
+            {t("emptySelection")}
           </div>
         )}
       </div>
@@ -648,7 +656,12 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
         <div className="hidden w-80 shrink-0 flex-col overflow-y-auto border-l border-white/10 bg-black/20 xl:flex">
           <div className="flex flex-col gap-4 p-4">
             <div className="flex items-center gap-3 rounded-xl border border-white/10 bg-white/5 p-3">
-              <CircularScoreMeter score={latestAnalysis?.score ?? 0} size={72} strokeWidth={7} />
+              <CircularScoreMeter
+                score={latestAnalysis?.score ?? 0}
+                size={72}
+                strokeWidth={7}
+                label={t("profile.b2bScore")}
+              />
               <div className="flex min-w-0 flex-col gap-1">
                 <span className="truncate text-sm font-semibold">
                   {selectedLead.firstName} {selectedLead.lastName ?? ""}
@@ -659,7 +672,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
                 {selectedLead.company.country && (
                   <span className="flex items-center gap-1 text-xs text-muted-foreground">
                     {countryFlags[selectedLead.company.country]}{" "}
-                    {countryLabels[selectedLead.company.country]}
+                    {tCommon(`country.${selectedLead.company.country}`)}
                   </span>
                 )}
               </div>
@@ -668,7 +681,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
             <div className="grid grid-cols-2 gap-2 text-xs">
               <div className="flex flex-col gap-0.5 rounded-lg border border-white/10 bg-white/5 p-2.5">
                 <span className="flex items-center gap-1 text-muted-foreground">
-                  <Users className="size-3" /> Şirket Büyüklüğü
+                  <Users className="size-3" /> {t("profile.employeeRange")}
                 </span>
                 <span className="font-medium">
                   {selectedLead.company.employeeRange ?? "—"}
@@ -676,7 +689,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
               </div>
               <div className="flex flex-col gap-0.5 rounded-lg border border-white/10 bg-white/5 p-2.5">
                 <span className="flex items-center gap-1 text-muted-foreground">
-                  <Building2 className="size-3" /> Sektör
+                  <Building2 className="size-3" /> {t("profile.industry")}
                 </span>
                 <span className="truncate font-medium">
                   {selectedLead.company.industry ?? "—"}
@@ -684,11 +697,11 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
               </div>
               <div className="col-span-2 flex items-center justify-between rounded-lg border border-white/10 bg-white/5 p-2.5">
                 <span className="flex items-center gap-1 text-muted-foreground">
-                  <MapPin className="size-3" /> Ülke
+                  <MapPin className="size-3" /> {t("profile.country")}
                 </span>
                 <span className="font-medium">
                   {selectedLead.company.country
-                    ? `${countryFlags[selectedLead.company.country]} ${countryLabels[selectedLead.company.country]}`
+                    ? `${countryFlags[selectedLead.company.country]} ${tCommon(`country.${selectedLead.company.country}`)}`
                     : "—"}
                 </span>
               </div>
@@ -697,7 +710,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
             <div className="flex flex-col gap-2 rounded-xl bg-gradient-to-r from-indigo-500 via-purple-500 to-pink-500 p-px">
               <div className="flex flex-col gap-2 rounded-[11px] bg-slate-950/90 p-3">
                 <span className="flex items-center gap-1.5 text-xs font-semibold">
-                  <Sparkles className="size-3.5 text-violet-400" /> AI Değerlendirmesi
+                  <Sparkles className="size-3.5 text-violet-400" /> {t("profile.aiEvaluation")}
                 </span>
                 {latestAnalysis ? (
                   <>
@@ -732,20 +745,20 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
                     </Tabs>
                   </>
                 ) : (
-                  <p className="text-xs text-muted-foreground">Henüz AI analizi yapılmadı.</p>
+                  <p className="text-xs text-muted-foreground">{t("profile.noAnalysisYet")}</p>
                 )}
                 <Link
                   href={`/dashboard/leads/${selectedLead.id}/edit`}
                   className="flex items-center gap-1 self-start text-xs font-medium text-violet-300 hover:underline"
                 >
-                  Lead Profilini Görüntüle <ExternalLink className="size-3" />
+                  {t("profile.viewProfile")} <ExternalLink className="size-3" />
                 </Link>
               </div>
             </div>
 
             <div className="flex flex-col gap-2 rounded-lg border border-white/10 bg-white/5 p-3">
               <span className="text-xs font-semibold text-muted-foreground">
-                İletişim Detayları
+                {t("profile.contactDetails")}
               </span>
               <div className="flex items-center gap-2 text-xs">
                 <Mail className="size-3.5 shrink-0 text-muted-foreground" />
@@ -793,7 +806,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
 
             <div className="flex flex-col gap-1.5">
               <span className="flex items-center gap-1 text-xs font-semibold text-muted-foreground">
-                <Tag className="size-3.5" /> Etiketler
+                <Tag className="size-3.5" /> {t("profile.tags")}
               </span>
               <div className="flex flex-wrap gap-1.5">
                 <span
@@ -802,7 +815,7 @@ export function InboxView({ leads }: { leads: InboxLead[] }) {
                     statusChipClass[selectedLead.status]
                   )}
                 >
-                  {leadStatusLabels[selectedLead.status]}
+                  {tCommon(`leadStatus.${selectedLead.status}`)}
                 </span>
                 {selectedLead.company.industry && (
                   <span className="rounded-full bg-white/5 px-2 py-0.5 text-[11px] font-medium text-muted-foreground ring-1 ring-white/10">

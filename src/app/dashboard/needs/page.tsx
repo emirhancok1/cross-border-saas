@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Plus } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -9,6 +10,7 @@ import { prisma } from "@/lib/prisma"
 export const dynamic = "force-dynamic"
 
 export default async function NeedsPage() {
+  const t = await getTranslations("Needs")
   const needsRaw = await prisma.companyNeed.findMany({
     include: {
       company: { select: { name: true } },
@@ -57,21 +59,19 @@ export default async function NeedsPage() {
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold">Company Needs</h1>
-          <p className="text-sm text-muted-foreground">
-            Şirketlerin aradığı ihtiyaç kartları (depo, distribütör, ortak…).
-          </p>
+          <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         </div>
         <Button nativeButton={false} render={<Link href="/dashboard/needs/new" />}>
           <Plus />
-          New need
+          {t("newButton")}
         </Button>
       </div>
 
       {needs.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center text-sm text-muted-foreground">
-            Henüz ihtiyaç kartı eklenmedi.
+            {t("empty")}
           </CardContent>
         </Card>
       ) : (

@@ -1,0 +1,385 @@
+{
+  "Sidebar": {
+    "platform": "Platform",
+    "workspace": "Workspace",
+    "projects": "Projects",
+    "companies": "Companies",
+    "leads": "Leads",
+    "pipeline": "Pipeline",
+    "inbox": "Inbox",
+    "investments": "Investments & Real Estate",
+    "needs": "Company Needs",
+    "workspaceLabel": "Workspace",
+    "workspacesGroupLabel": "Workspaces",
+    "addWorkspace": "Add workspace",
+    "account": "Account",
+    "settings": "Settings",
+    "logout": "Log out"
+  },
+  "LanguageSwitcher": {
+    "label": "Language"
+  },
+  "Dashboard": {
+    "title": "Workspace overview",
+    "subtitle": "A snapshot of this workspace's projects, companies, and leads.",
+    "stats": {
+      "totalProjects": "Total Projects",
+      "activeLeads": "Total Active Leads",
+      "highScoreLeads": "High-Scoring Prospects",
+      "completedAnalyses": "Completed AI Analyses"
+    },
+    "pipeline": {
+      "title": "Pipeline Status Distribution",
+      "subtitle": "Distribution of leads across pipeline stages.",
+      "empty": "No leads in the pipeline yet."
+    },
+    "activity": {
+      "title": "Recent Activity",
+      "subtitle": "Recently added leads and completed AI analyses.",
+      "empty": "No activity yet.",
+      "columnType": "Type",
+      "columnLead": "Lead",
+      "columnDetail": "Detail",
+      "columnDate": "Date",
+      "newLeadBadge": "New Lead",
+      "aiAnalysisBadge": "AI Analysis",
+      "newLeadDetail": "New lead added",
+      "analysisDetail": "AI analysis completed · Score: {score}"
+    }
+  },
+  "Common": {
+    "leadStatus": {
+      "NEW": "New",
+      "RESEARCHING": "Researching",
+      "CONTACTED": "Contacted",
+      "QUALIFIED": "Qualified",
+      "CLOSED": "Closed"
+    },
+    "communicationType": {
+      "EMAIL": "Email",
+      "WHATSAPP": "WhatsApp",
+      "LINKEDIN": "LinkedIn"
+    },
+    "sentiment": {
+      "POSITIVE": "Positive",
+      "NEUTRAL": "Neutral",
+      "NEGATIVE": "Negative"
+    },
+    "replyLanguage": {
+      "tr": "Türkçe",
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "country": {
+      "TR": "Turkey",
+      "DE": "Germany"
+    },
+    "investmentType": {
+      "B2B_PARTNERSHIP": "B2B Partnership",
+      "DISTRIBUTORSHIP": "Distributorship",
+      "COMPANY_ACQUISITION": "Company Acquisition",
+      "REAL_ESTATE": "Real Estate"
+    },
+    "riskLevel": {
+      "LOW": "Low",
+      "MEDIUM": "Medium",
+      "HIGH": "High"
+    },
+    "opportunityStatus": {
+      "ACTIVE": "Active",
+      "MATCHED": "Matched",
+      "CLOSED": "Closed"
+    },
+    "edit": "Edit",
+    "cancel": "Cancel",
+    "delete": {
+      "title": "Delete {entity}?",
+      "description": "This action cannot be undone.",
+      "srLabel": "Delete {entity}",
+      "confirm": "Delete",
+      "toastSuccess": "{entity} deleted"
+    }
+  },
+  "Leads": {
+    "title": "Leads",
+    "subtitle": "Leads captured for companies in this workspace.",
+    "newButton": "New Lead",
+    "empty": "No leads yet.",
+    "table": {
+      "name": "Name",
+      "company": "Company",
+      "email": "Email",
+      "status": "Status"
+    },
+    "form": {
+      "newTitle": "New lead",
+      "editTitle": "Edit lead",
+      "firstName": "First name",
+      "firstNamePlaceholder": "Peter",
+      "lastName": "Last name",
+      "lastNamePlaceholder": "Gibbons",
+      "email": "Email",
+      "emailPlaceholder": "peter@initech.com",
+      "phone": "Phone",
+      "phonePlaceholder": "+1 555 0100",
+      "company": "Company",
+      "companyPlaceholder": "Select a company",
+      "status": "Status",
+      "statusPlaceholder": "Select a status",
+      "createButton": "Create lead",
+      "saveButton": "Save changes"
+    }
+  },
+  "Pipeline": {
+    "title": "Pipeline",
+    "subtitle": "Drag leads between stages to update their status.",
+    "newButton": "New Lead",
+    "noLeads": "No leads",
+    "editSr": "Edit lead"
+  },
+  "Companies": {
+    "title": "Companies",
+    "subtitle": "Companies tracked across this workspace's projects.",
+    "newButton": "New Company",
+    "empty": "No companies yet.",
+    "table": {
+      "name": "Name",
+      "domain": "Domain",
+      "industry": "Industry",
+      "project": "Project",
+      "leads": "Leads"
+    },
+    "form": {
+      "newTitle": "New company",
+      "editTitle": "Edit company",
+      "name": "Company name",
+      "namePlaceholder": "Globex Corporation",
+      "domain": "Domain",
+      "domainPlaceholder": "globex.com",
+      "industry": "Industry",
+      "industryPlaceholder": "Manufacturing",
+      "project": "Project",
+      "projectPlaceholder": "Select a project",
+      "createButton": "Create company",
+      "saveButton": "Save changes"
+    }
+  },
+  "Projects": {
+    "title": "Projects",
+    "subtitle": "Projects belonging to this workspace.",
+    "empty": "No projects yet."
+  },
+  "Investments": {
+    "title": "Investments & Real Estate",
+    "subtitle": "Turkey-Germany investment and real estate opportunities.",
+    "newButton": "New Opportunity",
+    "empty": "No opportunities match the filters.",
+    "filters": {
+      "country": "Country",
+      "all": "All",
+      "sector": "Sector",
+      "sectorPlaceholder": "Machinery, Real Estate…",
+      "minPrice": "Min. Price",
+      "maxPrice": "Max. Price",
+      "maxPricePlaceholder": "Unlimited",
+      "minReturn": "Min. Return (%)",
+      "apply": "Filter",
+      "clear": "Clear"
+    },
+    "card": {
+      "price": "Price",
+      "estimatedReturn": "Estimated Return",
+      "risk": "{level} Risk"
+    },
+    "form": {
+      "newTitle": "New investment / real estate",
+      "editTitle": "Edit investment opportunity",
+      "titleLabel": "Title",
+      "titlePlaceholder": "Bayerische Maschinenbau - Distributorship Opportunity",
+      "type": "Investment Type",
+      "typePlaceholder": "Select a type",
+      "country": "Country",
+      "countryPlaceholder": "Select a country",
+      "sector": "Sector",
+      "sectorPlaceholder": "Machinery Manufacturing",
+      "price": "Price",
+      "estimatedReturn": "Estimated Rent/Return (%)",
+      "riskLevel": "Risk Analysis",
+      "riskLevelPlaceholder": "Select a risk level",
+      "status": "Status",
+      "statusPlaceholder": "Select a status",
+      "location": "Region / Location",
+      "locationPlaceholder": "Munich, Bavaria",
+      "company": "Related Company (optional)",
+      "companyPlaceholder": "Select a company",
+      "companyNone": "No company (standalone opportunity)",
+      "createButton": "Create opportunity",
+      "saveButton": "Save changes"
+    },
+    "report": {
+      "title": "AI Financial Analysis Report",
+      "subtitle": "Regional advantages, ROI assessment, and an investor summary in 3 languages.",
+      "downloadPdf": "Download as PDF",
+      "generateButton": "Generate AI Financial Analysis Report",
+      "generatedAt": "Generated: {date}",
+      "regionalAdvantages": "Regional Advantages",
+      "roiAssessment": "Depreciation / ROI Assessment",
+      "investorSummaryTitle": "Investor Presentation Summary",
+      "summaryTr": "Turkish Summary",
+      "summaryDe": "German Summary",
+      "summaryEn": "English Summary",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copySrLabel": "Copy: {label}",
+      "toastSuccess": "AI Financial Analysis Report generated",
+      "toastFailed": "Could not generate report.",
+      "copyFailed": "Could not copy to clipboard."
+    }
+  },
+  "Needs": {
+    "title": "Company Needs",
+    "subtitle": "Need cards for what companies are looking for (warehouse, distributor, partner…).",
+    "newButton": "New Need",
+    "empty": "No need cards added yet.",
+    "card": {
+      "sector": "Sector",
+      "budget": "Budget"
+    },
+    "form": {
+      "newTitle": "New company need",
+      "editTitle": "Edit company need",
+      "titleLabel": "Title",
+      "titlePlaceholder": "Looking for a Logistics Warehouse in Germany",
+      "company": "Company",
+      "companyPlaceholder": "Select a company",
+      "targetCountry": "Target Country",
+      "targetCountryPlaceholder": "Select a country",
+      "sector": "Sector",
+      "sectorPlaceholder": "Logistics",
+      "minBudget": "Min. Budget",
+      "maxBudget": "Max. Budget",
+      "details": "Details",
+      "detailsPlaceholder": "500-1000 sqm, close to the highway.",
+      "createButton": "Create need",
+      "saveButton": "Save changes"
+    },
+    "match": {
+      "button": "Match with AI: Investment/Real Estate",
+      "noneFound": "No suitable investment/real estate opportunity found right now.",
+      "viewOpportunity": "View opportunity",
+      "returnSuffix": "return",
+      "potentialRisks": "Potential Risks",
+      "actionPlan": "Recommended First-Contact Action Plan",
+      "toastFound": "{count} matches found",
+      "toastNotFound": "No suitable match found",
+      "toastFailed": "AI matching failed."
+    }
+  },
+  "AiEnrich": {
+    "cardTitle": "AI Enriched Research",
+    "cardDescription": "Generates a B2B fit score, summary analysis, and a first-contact message draft in 3 languages.",
+    "runButton": "Analyze & Score with AI",
+    "scoreLabel": "B2B Fit Score",
+    "summaryLabel": "AI Summary",
+    "actionLabel": "Recommended Action",
+    "draftsLabel": "First Contact Message Drafts",
+    "copyButton": "Copy",
+    "copiedButton": "Copied",
+    "lastAnalyzed": "Last analyzed {date}",
+    "toastSuccess": "AI analysis completed",
+    "toastSuccessWithStatus": "AI analysis completed — status is now {status}",
+    "toastFailed": "AI analysis failed.",
+    "copyFailed": "Could not copy to clipboard."
+  },
+  "Validation": {
+    "companyNameRequired": "Company name is required",
+    "projectRequired": "Project is required",
+    "firstNameRequired": "First name is required",
+    "invalidEmail": "Enter a valid email address",
+    "companyRequired": "Company is required",
+    "titleRequired": "Title is required",
+    "sectorRequired": "Sector is required",
+    "pricePositive": "Price must be a positive number",
+    "returnNonNegative": "Estimated return cannot be negative",
+    "locationRequired": "Location/Region is required",
+    "minBudgetNonNegative": "Minimum budget cannot be negative",
+    "maxBudgetNonNegative": "Maximum budget cannot be negative",
+    "maxBudgetTooLow": "Maximum budget cannot be less than the minimum budget",
+    "leadRequired": "Lead is required",
+    "messageContentRequired": "Message content is required"
+  },
+  "Inbox": {
+    "title": "Inbox",
+    "subtitle": "All email, WhatsApp, and LinkedIn conversations with leads in one place.",
+    "filterAll": "All Messages",
+    "emptyConversations": "No messages match this filter.",
+    "emptySelection": "Select a conversation on the left to view it.",
+    "sentPrefix": "You: ",
+    "analyzeButton": "Analyze with AI",
+    "aiInsightsTitle": "AI Insights",
+    "quickActions": {
+      "quoteDe": "Draft a Quote in German",
+      "meeting": "Request a Meeting",
+      "objection": "Address Objection"
+    },
+    "composerPlaceholder": "Write your message…",
+    "channelPlaceholder": "Channel",
+    "languagePlaceholder": "Language",
+    "generateDraftButton": "Generate AI Reply Draft",
+    "sendButton": "Send",
+    "toasts": {
+      "messageSent": "Message sent",
+      "messageSendFailed": "Message could not be sent.",
+      "draftGenerated": "AI reply draft generated",
+      "quickActionGenerated": "AI draft generated",
+      "draftFailed": "Could not generate reply draft.",
+      "analysisComplete": "Message analyzed",
+      "analysisFailed": "Could not analyze message."
+    },
+    "profile": {
+      "b2bScore": "B2B Score",
+      "employeeRange": "Company Size",
+      "industry": "Industry",
+      "country": "Country",
+      "aiEvaluation": "AI Evaluation",
+      "noAnalysisYet": "No AI analysis has been run yet.",
+      "viewProfile": "View Lead Profile",
+      "contactDetails": "Contact Details",
+      "tags": "Tags"
+    }
+  },
+  "Settings": {
+    "title": "Integrations",
+    "subtitle": "Connect your email, WhatsApp, and B2B search services to FOREM CrossBorder.",
+    "email": {
+      "title": "Email Integration",
+      "description": "Connect your corporate email account to sync your inbox.",
+      "connectGoogle": "Connect with Google Workspace",
+      "connectOutlook": "Connect with Microsoft Outlook",
+      "connected": "Connected",
+      "disconnect": "Disconnect",
+      "demoNote": "Demo mode: does not connect to a real account.",
+      "toastConnected": "{provider} connection enabled.",
+      "toastDisconnected": "{provider} connection disconnected."
+    },
+    "whatsapp": {
+      "title": "WhatsApp Integration",
+      "description": "Connect your WhatsApp Business account via QR code and manage messages in the Inbox.",
+      "connectButton": "Connect with WhatsApp QR Code",
+      "connected": "Connected",
+      "disconnect": "Disconnect",
+      "modalTitle": "Connect to WhatsApp",
+      "modalDescription": "In the WhatsApp app, go to Settings > Linked Devices and scan this code.",
+      "modalExpiry": "Code refreshes in {seconds} seconds.",
+      "modalDemoNote": "Demo QR code — does not start a real WhatsApp session.",
+      "modalDemoConnect": "Demo: Mark as Connected",
+      "toastConnected": "WhatsApp connection enabled."
+    },
+    "leadSearch": {
+      "title": "B2B Lead Search Integration",
+      "description": "The AI-powered investment and real estate matching engine is ready without any extra setup.",
+      "serviceName": "Internal FOREM B2B Search Service",
+      "active": "Active"
+    }
+  }
+}

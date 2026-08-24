@@ -1,6 +1,7 @@
 "use client"
 
 import { ChevronsUpDown, LogOut, Settings, User } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import { Avatar, AvatarFallback } from "@/components/ui/avatar"
 import {
@@ -19,7 +20,7 @@ import {
 } from "@/components/ui/sidebar"
 
 // Placeholder user until auth/session wiring is added.
-const user = { name: "Jane Doe", email: "jane@acme.com" }
+const user = { name: "FOREM Admin", email: "admin@forem.ai" }
 
 function initials(name: string) {
   return name
@@ -31,13 +32,17 @@ function initials(name: string) {
 }
 
 export function NavUser() {
+  const t = useTranslations("Sidebar")
+
   return (
     <SidebarMenu>
       <SidebarMenuItem>
         <DropdownMenu>
           <SidebarMenuButton size="lg" render={<DropdownMenuTrigger />}>
             <Avatar size="sm">
-              <AvatarFallback>{initials(user.name)}</AvatarFallback>
+              <AvatarFallback className="bg-gradient-to-br from-indigo-500 to-purple-500 text-white">
+                {initials(user.name)}
+              </AvatarFallback>
             </Avatar>
             <div className="grid flex-1 text-left text-sm leading-tight">
               <span className="truncate font-medium">{user.name}</span>
@@ -67,17 +72,17 @@ export function NavUser() {
             <DropdownMenuGroup>
               <DropdownMenuItem>
                 <User />
-                Account
+                {t("account")}
               </DropdownMenuItem>
               <DropdownMenuItem>
                 <Settings />
-                Settings
+                {t("settings")}
               </DropdownMenuItem>
             </DropdownMenuGroup>
             <DropdownMenuSeparator />
             <DropdownMenuItem>
               <LogOut />
-              Log out
+              {t("logout")}
             </DropdownMenuItem>
           </DropdownMenuContent>
         </DropdownMenu>

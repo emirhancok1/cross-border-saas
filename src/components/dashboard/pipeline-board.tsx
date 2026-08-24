@@ -22,13 +22,14 @@ import {
 } from "@dnd-kit/sortable"
 import { CSS } from "@dnd-kit/utilities"
 import { Pencil } from "lucide-react"
+import { useTranslations } from "next-intl"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
 import { cn } from "@/lib/utils"
 import { reorderLeadColumn } from "@/lib/actions/leads"
-import { leadStatuses, leadStatusLabels } from "@/lib/validations"
+import { leadStatuses } from "@/lib/validations"
 import type { LeadStatus } from "@/generated/prisma/enums"
 
 export type PipelineLead = {
@@ -175,11 +176,13 @@ function PipelineColumn({
   leads: PipelineLead[]
 }) {
   const { setNodeRef, isOver } = useDroppable({ id: status })
+  const tCommon = useTranslations("Common")
+  const tPipeline = useTranslations("Pipeline")
 
   return (
     <div className="flex flex-col gap-2">
       <div className="flex items-center justify-between px-1">
-        <h2 className="text-sm font-medium">{leadStatusLabels[status]}</h2>
+        <h2 className="text-sm font-medium">{tCommon(`leadStatus.${status}`)}</h2>
         <Badge variant="secondary">{leads.length}</Badge>
       </div>
       <div
@@ -199,7 +202,7 @@ function PipelineColumn({
         </SortableContext>
         {leads.length === 0 && (
           <p className="py-4 text-center text-xs text-muted-foreground">
-            No leads
+            {tPipeline("noLeads")}
           </p>
         )}
       </div>
@@ -230,6 +233,8 @@ function PipelineCard({
   lead: PipelineLead
   dragging?: boolean
 }) {
+  const t = useTranslations("Pipeline")
+
   return (
     <Card
       className={cn(
@@ -254,7 +259,7 @@ function PipelineCard({
           render={<Link href={`/dashboard/leads/${lead.id}/edit`} />}
         >
           <Pencil />
-          <span className="sr-only">Edit lead</span>
+          <span className="sr-only">{t("editSr")}</span>
         </Button>
       </CardContent>
     </Card>

@@ -6,27 +6,40 @@ import {
   Landmark,
   LayoutDashboard,
   FolderKanban,
+  Settings,
   Users,
   type LucideIcon,
 } from "lucide-react"
 
+export type NavItemKey =
+  | "workspace"
+  | "projects"
+  | "companies"
+  | "leads"
+  | "pipeline"
+  | "inbox"
+  | "investments"
+  | "needs"
+  | "settings"
+
 export type NavItem = {
-  title: string
+  titleKey: NavItemKey
   url: string
   icon: LucideIcon
 }
 
 export const dashboardNavItems: NavItem[] = [
-  { title: "Workspace", url: "/dashboard", icon: LayoutDashboard },
-  { title: "Projects", url: "/dashboard/projects", icon: FolderKanban },
-  { title: "Companies", url: "/dashboard/companies", icon: Building2 },
-  { title: "Leads", url: "/dashboard/leads", icon: Users },
-  { title: "Pipeline", url: "/dashboard/pipeline", icon: KanbanSquare },
-  { title: "Inbox", url: "/dashboard/inbox", icon: Inbox },
+  { titleKey: "workspace", url: "/dashboard", icon: LayoutDashboard },
+  { titleKey: "projects", url: "/dashboard/projects", icon: FolderKanban },
+  { titleKey: "companies", url: "/dashboard/companies", icon: Building2 },
+  { titleKey: "leads", url: "/dashboard/leads", icon: Users },
+  { titleKey: "pipeline", url: "/dashboard/pipeline", icon: KanbanSquare },
+  { titleKey: "inbox", url: "/dashboard/inbox", icon: Inbox },
   {
-    title: "Investments & Real Estate",
+    titleKey: "investments",
     url: "/dashboard/investments",
     icon: Landmark,
   },
-  { title: "Company Needs", url: "/dashboard/needs", icon: ClipboardList },
+  { titleKey: "needs", url: "/dashboard/needs", icon: ClipboardList },
+  { titleKey: "settings", url: "/dashboard/settings", icon: Settings },
 ]

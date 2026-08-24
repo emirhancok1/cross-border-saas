@@ -2,13 +2,15 @@
 
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
+import { getTranslations } from "next-intl/server"
 
 import { errorMessage } from "@/lib/actions/form-errors"
 import { prisma } from "@/lib/prisma"
-import { companySchema } from "@/lib/validations"
+import { createCompanySchema } from "@/lib/validations"
 
-function parseCompanyForm(formData: FormData) {
-  return companySchema.safeParse({
+async function parseCompanyForm(formData: FormData) {
+  const t = await getTranslations("Validation")
+  return createCompanySchema(t).safeParse({
     name: formData.get("name"),
     domain: formData.get("domain"),
     industry: formData.get("industry"),
@@ -17,7 +19,7 @@ function parseCompanyForm(formData: FormData) {
 }
 
 export async function createCompany(formData: FormData) {
-  const parsed = parseCompanyForm(formData)
+  const parsed = await parseCompanyForm(formData)
 
   if (!parsed.success) {
     redirect(`/dashboard/companies/new?error=${encodeURIComponent(errorMessage(parsed.error))}`)
@@ -37,7 +39,7 @@ export async function createCompany(formData: FormData) {
 }
 
 export async function updateCompany(id: string, formData: FormData) {
-  const parsed = parseCompanyForm(formData)
+  const parsed = await parseCompanyForm(formData)
 
   if (!parsed.success) {
     redirect(

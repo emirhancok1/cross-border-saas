@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Building2 } from "lucide-react"
+import { getLocale, getTranslations } from "next-intl/server"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
@@ -7,11 +8,9 @@ import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { DeleteEntityButton } from "@/components/dashboard/delete-entity-button"
 import { NeedMatchPanel, type Match } from "@/components/dashboard/need-match-panel"
 import { deleteCompanyNeed } from "@/lib/actions/needs"
-import { countryLabels, type countries } from "@/lib/validations"
-
-const budgetFormatter = new Intl.NumberFormat("tr-TR", {
-  maximumFractionDigits: 0,
-})
+import { toIntlLocale } from "@/i18n/date-format"
+import { isLocale } from "@/i18n/locales"
+import type { countries } from "@/lib/validations"
 
 export type NeedCardData = {
   id: string
@@ -25,12 +24,20 @@ export type NeedCardData = {
   matches: Match[]
 }
 
-export function NeedCard({ need }: { need: NeedCardData }) {
+export async function NeedCard({ need }: { need: NeedCardData }) {
+  const t = await getTranslations("Needs.card")
+  const tCommon = await getTranslations("Common")
+  const localeValue = await getLocale()
+  const budgetFormatter = new Intl.NumberFormat(
+    toIntlLocale(isLocale(localeValue) ? localeValue : "tr"),
+    { maximumFractionDigits: 0 }
+  )
+
   return (
     <Card>
       <CardHeader>
         <div className="flex flex-col gap-1">
-          <Badge variant="secondary">{countryLabels[need.targetCountry]}</Badge>
+          <Badge variant="secondary">{tCommon(`country.${need.targetCountry}`)}</Badge>
           <h3 className="text-base font-medium leading-snug">{need.title}</h3>
         </div>
       </CardHeader>
@@ -41,10 +48,10 @@ export function NeedCard({ need }: { need: NeedCardData }) {
         </div>
         <div className="flex flex-wrap gap-x-4 gap-y-1 text-sm">
           <span className="text-muted-foreground">
-            Sektör: <span className="font-medium text-foreground">{need.sector}</span>
+            {t("sector")}: <span className="font-medium text-foreground">{need.sector}</span>
           </span>
           <span className="text-muted-foreground">
-            Bütçe:{" "}
+            {t("budget")}:{" "}
             <span className="font-medium text-foreground">
               {budgetFormatter.format(need.budgetMin)} –{" "}
               {budgetFormatter.format(need.budgetMax)}
@@ -61,7 +68,7 @@ export function NeedCard({ need }: { need: NeedCardData }) {
             nativeButton={false}
             render={<Link href={`/dashboard/needs/${need.id}/edit`} />}
           >
-            Edit
+            {tCommon("edit")}
           </Button>
           <DeleteEntityButton
             entityLabel={need.title}

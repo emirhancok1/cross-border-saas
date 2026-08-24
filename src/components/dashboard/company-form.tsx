@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { getTranslations } from "next-intl/server"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -19,7 +20,7 @@ type Company = {
   projectId: string
 }
 
-export function CompanyForm({
+export async function CompanyForm({
   action,
   projects,
   company,
@@ -30,10 +31,13 @@ export function CompanyForm({
   company?: Company
   error?: string
 }) {
+  const t = await getTranslations("Companies.form")
+  const tCommon = await getTranslations("Common")
+
   return (
     <Card className="max-w-xl">
       <CardHeader>
-        <CardTitle>{company ? "Edit company" : "New company"}</CardTitle>
+        <CardTitle>{company ? t("editTitle") : t("newTitle")}</CardTitle>
       </CardHeader>
       <CardContent>
         {error && (
@@ -43,41 +47,41 @@ export function CompanyForm({
         )}
         <form action={action} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="name">Company name</Label>
+            <Label htmlFor="name">{t("name")}</Label>
             <Input
               id="name"
               name="name"
               required
               defaultValue={company?.name}
-              placeholder="Globex Corporation"
+              placeholder={t("namePlaceholder")}
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="domain">Domain</Label>
+            <Label htmlFor="domain">{t("domain")}</Label>
             <Input
               id="domain"
               name="domain"
               defaultValue={company?.domain ?? ""}
-              placeholder="globex.com"
+              placeholder={t("domainPlaceholder")}
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="industry">Industry</Label>
+            <Label htmlFor="industry">{t("industry")}</Label>
             <Input
               id="industry"
               name="industry"
               defaultValue={company?.industry ?? ""}
-              placeholder="Manufacturing"
+              placeholder={t("industryPlaceholder")}
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="projectId">Project</Label>
+            <Label htmlFor="projectId">{t("project")}</Label>
             <LabeledSelect
               id="projectId"
               name="projectId"
               required
               defaultValue={company?.projectId}
-              placeholder="Select a project"
+              placeholder={t("projectPlaceholder")}
               options={projects.map((project) => ({
                 value: project.id,
                 label: project.name,
@@ -90,10 +94,10 @@ export function CompanyForm({
               nativeButton={false}
               render={<Link href="/dashboard/companies" />}
             >
-              Cancel
+              {tCommon("cancel")}
             </Button>
             <Button type="submit">
-              {company ? "Save changes" : "Create company"}
+              {company ? t("saveButton") : t("createButton")}
             </Button>
           </div>
         </form>

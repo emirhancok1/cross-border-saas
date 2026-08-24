@@ -1,0 +1,385 @@
+{
+  "Sidebar": {
+    "platform": "Platform",
+    "workspace": "Workspace",
+    "projects": "Projeler",
+    "companies": "Şirketler",
+    "leads": "Lead'ler",
+    "pipeline": "Pipeline",
+    "inbox": "Gelen Kutusu",
+    "investments": "Yatırımlar & Gayrimenkul",
+    "needs": "Şirket İhtiyaçları",
+    "workspaceLabel": "Workspace",
+    "workspacesGroupLabel": "Workspace'ler",
+    "addWorkspace": "Workspace Ekle",
+    "account": "Hesap",
+    "settings": "Ayarlar",
+    "logout": "Çıkış Yap"
+  },
+  "LanguageSwitcher": {
+    "label": "Dil"
+  },
+  "Dashboard": {
+    "title": "Workspace Genel Bakış",
+    "subtitle": "Bu workspace'in projeleri, şirketleri ve lead'lerine dair bir özet.",
+    "stats": {
+      "totalProjects": "Toplam Proje Sayısı",
+      "activeLeads": "Toplam Aktif Lead Sayısı",
+      "highScoreLeads": "Yüksek Skorlu Potansiyel Müşteriler",
+      "completedAnalyses": "Tamamlanan AI Analiz Sayısı"
+    },
+    "pipeline": {
+      "title": "Pipeline Durum Dağılımı",
+      "subtitle": "Lead'lerin pipeline aşamalarına göre dağılımı.",
+      "empty": "Henüz pipeline'da lead yok."
+    },
+    "activity": {
+      "title": "Son Aktiviteler",
+      "subtitle": "Son eklenen lead'ler ve tamamlanan AI analizleri.",
+      "empty": "Henüz aktivite yok.",
+      "columnType": "Tür",
+      "columnLead": "Lead",
+      "columnDetail": "Detay",
+      "columnDate": "Tarih",
+      "newLeadBadge": "Yeni Lead",
+      "aiAnalysisBadge": "AI Analizi",
+      "newLeadDetail": "Yeni lead eklendi",
+      "analysisDetail": "AI analizi tamamlandı · Skor: {score}"
+    }
+  },
+  "Common": {
+    "leadStatus": {
+      "NEW": "Yeni",
+      "RESEARCHING": "Araştırılıyor",
+      "CONTACTED": "İletişime Geçildi",
+      "QUALIFIED": "Nitelikli",
+      "CLOSED": "Kapandı"
+    },
+    "communicationType": {
+      "EMAIL": "E-posta",
+      "WHATSAPP": "WhatsApp",
+      "LINKEDIN": "LinkedIn"
+    },
+    "sentiment": {
+      "POSITIVE": "Olumlu",
+      "NEUTRAL": "Nötr",
+      "NEGATIVE": "Olumsuz"
+    },
+    "replyLanguage": {
+      "tr": "Türkçe",
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "country": {
+      "TR": "Türkiye",
+      "DE": "Almanya"
+    },
+    "investmentType": {
+      "B2B_PARTNERSHIP": "B2B Ortaklık",
+      "DISTRIBUTORSHIP": "Distribütörlük",
+      "COMPANY_ACQUISITION": "Şirket Satın Alma",
+      "REAL_ESTATE": "Gayrimenkul"
+    },
+    "riskLevel": {
+      "LOW": "Düşük",
+      "MEDIUM": "Orta",
+      "HIGH": "Yüksek"
+    },
+    "opportunityStatus": {
+      "ACTIVE": "Aktif",
+      "MATCHED": "Eşleşti",
+      "CLOSED": "Kapandı"
+    },
+    "edit": "Düzenle",
+    "cancel": "İptal",
+    "delete": {
+      "title": "{entity} silinsin mi?",
+      "description": "Bu işlem geri alınamaz.",
+      "srLabel": "{entity} sil",
+      "confirm": "Sil",
+      "toastSuccess": "{entity} silindi"
+    }
+  },
+  "Leads": {
+    "title": "Lead'ler",
+    "subtitle": "Bu workspace'teki şirketler için kaydedilen lead'ler.",
+    "newButton": "Yeni Lead",
+    "empty": "Henüz lead yok.",
+    "table": {
+      "name": "İsim",
+      "company": "Şirket",
+      "email": "E-posta",
+      "status": "Durum"
+    },
+    "form": {
+      "newTitle": "Yeni lead",
+      "editTitle": "Lead'i düzenle",
+      "firstName": "Ad",
+      "firstNamePlaceholder": "Ahmet",
+      "lastName": "Soyad",
+      "lastNamePlaceholder": "Yılmaz",
+      "email": "E-posta",
+      "emailPlaceholder": "ahmet@sirket.com",
+      "phone": "Telefon",
+      "phonePlaceholder": "+90 555 000 0000",
+      "company": "Şirket",
+      "companyPlaceholder": "Şirket seçin",
+      "status": "Durum",
+      "statusPlaceholder": "Durum seçin",
+      "createButton": "Lead Oluştur",
+      "saveButton": "Değişiklikleri Kaydet"
+    }
+  },
+  "Pipeline": {
+    "title": "Pipeline",
+    "subtitle": "Durumlarını güncellemek için lead'leri sürükleyin.",
+    "newButton": "Yeni Lead",
+    "noLeads": "Lead yok",
+    "editSr": "Lead'i düzenle"
+  },
+  "Companies": {
+    "title": "Şirketler",
+    "subtitle": "Bu workspace'in projelerinde takip edilen şirketler.",
+    "newButton": "Yeni Şirket",
+    "empty": "Henüz şirket yok.",
+    "table": {
+      "name": "İsim",
+      "domain": "Domain",
+      "industry": "Sektör",
+      "project": "Proje",
+      "leads": "Lead'ler"
+    },
+    "form": {
+      "newTitle": "Yeni şirket",
+      "editTitle": "Şirketi düzenle",
+      "name": "Şirket adı",
+      "namePlaceholder": "Globex Corporation",
+      "domain": "Domain",
+      "domainPlaceholder": "globex.com",
+      "industry": "Sektör",
+      "industryPlaceholder": "Üretim",
+      "project": "Proje",
+      "projectPlaceholder": "Proje seçin",
+      "createButton": "Şirket Oluştur",
+      "saveButton": "Değişiklikleri Kaydet"
+    }
+  },
+  "Projects": {
+    "title": "Projeler",
+    "subtitle": "Bu workspace'e ait projeler.",
+    "empty": "Henüz proje yok."
+  },
+  "Investments": {
+    "title": "Yatırımlar & Gayrimenkul",
+    "subtitle": "Türkiye-Almanya yatırım ve gayrimenkul fırsatları.",
+    "newButton": "Yeni Fırsat",
+    "empty": "Filtrelere uyan fırsat bulunamadı.",
+    "filters": {
+      "country": "Ülke",
+      "all": "Tümü",
+      "sector": "Sektör",
+      "sectorPlaceholder": "Makine, Gayrimenkul…",
+      "minPrice": "Min. Fiyat",
+      "maxPrice": "Maks. Fiyat",
+      "maxPricePlaceholder": "Sınırsız",
+      "minReturn": "Min. Getiri (%)",
+      "apply": "Filtrele",
+      "clear": "Temizle"
+    },
+    "card": {
+      "price": "Fiyat",
+      "estimatedReturn": "Tahmini Getiri",
+      "risk": "{level} Risk"
+    },
+    "form": {
+      "newTitle": "Yeni yatırım / gayrimenkul",
+      "editTitle": "Yatırım fırsatını düzenle",
+      "titleLabel": "Başlık",
+      "titlePlaceholder": "Bayerische Maschinenbau - Distribütörlük Fırsatı",
+      "type": "Yatırım Türü",
+      "typePlaceholder": "Tür seçin",
+      "country": "Ülke",
+      "countryPlaceholder": "Ülke seçin",
+      "sector": "Sektör",
+      "sectorPlaceholder": "Makine İmalatı",
+      "price": "Fiyat",
+      "estimatedReturn": "Tahmini Kira/Getiri (%)",
+      "riskLevel": "Risk Analizi",
+      "riskLevelPlaceholder": "Risk seviyesi seçin",
+      "status": "Durum",
+      "statusPlaceholder": "Durum seçin",
+      "location": "Bölge / Lokasyon",
+      "locationPlaceholder": "Münih, Bavyera",
+      "company": "İlişkili Şirket (opsiyonel)",
+      "companyPlaceholder": "Şirket seçin",
+      "companyNone": "Şirket yok (bağımsız fırsat)",
+      "createButton": "Fırsat Oluştur",
+      "saveButton": "Değişiklikleri Kaydet"
+    },
+    "report": {
+      "title": "AI Finansal Analiz Raporu",
+      "subtitle": "Bölgesel avantajlar, ROI değerlendirmesi ve 3 dilde yatırımcı sunum özeti.",
+      "downloadPdf": "PDF olarak indir",
+      "generateButton": "AI Finansal Analiz Raporu Oluştur",
+      "generatedAt": "Oluşturulma: {date}",
+      "regionalAdvantages": "Bölgesel Avantajlar",
+      "roiAssessment": "Amortisman / ROI Değerlendirmesi",
+      "investorSummaryTitle": "Yatırımcı Sunumu İçin Özet Metin",
+      "summaryTr": "Türkçe Özet",
+      "summaryDe": "Deutsche Zusammenfassung",
+      "summaryEn": "English Summary",
+      "copy": "Kopyala",
+      "copied": "Kopyalandı",
+      "copySrLabel": "Kopyala: {label}",
+      "toastSuccess": "AI Finansal Analiz Raporu oluşturuldu",
+      "toastFailed": "Rapor oluşturulamadı.",
+      "copyFailed": "Panoya kopyalanamadı."
+    }
+  },
+  "Needs": {
+    "title": "Şirket İhtiyaçları",
+    "subtitle": "Şirketlerin aradığı ihtiyaç kartları (depo, distribütör, ortak…).",
+    "newButton": "Yeni İhtiyaç",
+    "empty": "Henüz ihtiyaç kartı eklenmedi.",
+    "card": {
+      "sector": "Sektör",
+      "budget": "Bütçe"
+    },
+    "form": {
+      "newTitle": "Yeni şirket ihtiyacı",
+      "editTitle": "Şirket ihtiyacını düzenle",
+      "titleLabel": "Başlık",
+      "titlePlaceholder": "Almanya'da Lojistik Depo Arayışı",
+      "company": "Şirket",
+      "companyPlaceholder": "Şirket seçin",
+      "targetCountry": "Hedef Ülke",
+      "targetCountryPlaceholder": "Ülke seçin",
+      "sector": "Sektör",
+      "sectorPlaceholder": "Lojistik",
+      "minBudget": "Min. Bütçe",
+      "maxBudget": "Maks. Bütçe",
+      "details": "Detaylar",
+      "detailsPlaceholder": "500-1000 m2 arası, otoyola yakın depo aranıyor.",
+      "createButton": "İhtiyaç Oluştur",
+      "saveButton": "Değişiklikleri Kaydet"
+    },
+    "match": {
+      "button": "AI ile Yatırım/Gayrimenkul Eşleştir",
+      "noneFound": "Şu anda uygun bir yatırım/gayrimenkul fırsatı bulunamadı.",
+      "viewOpportunity": "Fırsatı görüntüle",
+      "returnSuffix": "getiri",
+      "potentialRisks": "Potansiyel Riskler",
+      "actionPlan": "İlk Temasta Önerilen Aksiyon Planı",
+      "toastFound": "{count} eşleşme bulundu",
+      "toastNotFound": "Uygun eşleşme bulunamadı",
+      "toastFailed": "AI eşleştirme başarısız oldu."
+    }
+  },
+  "AiEnrich": {
+    "cardTitle": "AI Enriched Research",
+    "cardDescription": "B2B uyumluluk skoru, özet analiz ve 3 dilde ilk temas mesajı taslağı oluşturur.",
+    "runButton": "AI ile Analiz Et & Skorla",
+    "scoreLabel": "B2B Uygunluk Skoru",
+    "summaryLabel": "AI Özet",
+    "actionLabel": "Önerilen Aksiyon",
+    "draftsLabel": "İlk Temas Mesajı Taslakları",
+    "copyButton": "Kopyala",
+    "copiedButton": "Kopyalandı",
+    "lastAnalyzed": "Son analiz {date}",
+    "toastSuccess": "AI analizi tamamlandı",
+    "toastSuccessWithStatus": "AI analizi tamamlandı — durum artık {status}",
+    "toastFailed": "AI analizi başarısız oldu.",
+    "copyFailed": "Panoya kopyalanamadı."
+  },
+  "Validation": {
+    "companyNameRequired": "Şirket adı gerekli",
+    "projectRequired": "Proje gerekli",
+    "firstNameRequired": "Ad gerekli",
+    "invalidEmail": "Geçerli bir e-posta adresi girin",
+    "companyRequired": "Şirket gerekli",
+    "titleRequired": "Başlık gerekli",
+    "sectorRequired": "Sektör gerekli",
+    "pricePositive": "Fiyat pozitif bir sayı olmalı",
+    "returnNonNegative": "Tahmini getiri negatif olamaz",
+    "locationRequired": "Lokasyon/Bölge gerekli",
+    "minBudgetNonNegative": "Minimum bütçe negatif olamaz",
+    "maxBudgetNonNegative": "Maksimum bütçe negatif olamaz",
+    "maxBudgetTooLow": "Maksimum bütçe, minimum bütçeden küçük olamaz",
+    "leadRequired": "Lead gerekli",
+    "messageContentRequired": "Mesaj içeriği gerekli"
+  },
+  "Inbox": {
+    "title": "Inbox",
+    "subtitle": "Tüm lead'lerle yapılan e-posta, WhatsApp ve LinkedIn yazışmaları tek yerde.",
+    "filterAll": "Tüm Mesajlar",
+    "emptyConversations": "Bu filtreyle eşleşen mesaj yok.",
+    "emptySelection": "Görüntülemek için sol taraftan bir konuşma seçin.",
+    "sentPrefix": "Sen: ",
+    "analyzeButton": "AI ile Analiz Et",
+    "aiInsightsTitle": "AI Insights",
+    "quickActions": {
+      "quoteDe": "Almanca Teklif Taslağı Hazırla",
+      "meeting": "Toplantı İste",
+      "objection": "İtirazı Yanıtla"
+    },
+    "composerPlaceholder": "Mesajınızı yazın…",
+    "channelPlaceholder": "Kanal",
+    "languagePlaceholder": "Dil",
+    "generateDraftButton": "AI ile Yanıt Taslağı Oluştur",
+    "sendButton": "Gönder",
+    "toasts": {
+      "messageSent": "Mesaj gönderildi",
+      "messageSendFailed": "Mesaj gönderilemedi.",
+      "draftGenerated": "AI yanıt taslağı oluşturuldu",
+      "quickActionGenerated": "AI taslağı oluşturuldu",
+      "draftFailed": "Yanıt taslağı oluşturulamadı.",
+      "analysisComplete": "Mesaj analiz edildi",
+      "analysisFailed": "Mesaj analiz edilemedi."
+    },
+    "profile": {
+      "b2bScore": "B2B Skor",
+      "employeeRange": "Şirket Büyüklüğü",
+      "industry": "Sektör",
+      "country": "Ülke",
+      "aiEvaluation": "AI Değerlendirmesi",
+      "noAnalysisYet": "Henüz AI analizi yapılmadı.",
+      "viewProfile": "Lead Profilini Görüntüle",
+      "contactDetails": "İletişim Detayları",
+      "tags": "Etiketler"
+    }
+  },
+  "Settings": {
+    "title": "Entegrasyonlar",
+    "subtitle": "E-posta, WhatsApp ve B2B arama servislerinizi FOREM CrossBorder'a bağlayın.",
+    "email": {
+      "title": "E-posta Entegrasyonu",
+      "description": "Gelen kutunuzu senkronize etmek için kurumsal e-posta hesabınızı bağlayın.",
+      "connectGoogle": "Google Workspace ile Bağlan",
+      "connectOutlook": "Microsoft Outlook ile Bağlan",
+      "connected": "Bağlandı",
+      "disconnect": "Bağlantıyı Kes",
+      "demoNote": "Demo modu: gerçek bir hesaba bağlanmaz.",
+      "toastConnected": "{provider} bağlantısı etkinleştirildi.",
+      "toastDisconnected": "{provider} bağlantısı kesildi."
+    },
+    "whatsapp": {
+      "title": "WhatsApp Entegrasyonu",
+      "description": "WhatsApp Business hesabınızı QR kod ile bağlayıp mesajları Inbox'ta yönetin.",
+      "connectButton": "WhatsApp QR Kod İle Bağlan",
+      "connected": "Bağlandı",
+      "disconnect": "Bağlantıyı Kes",
+      "modalTitle": "WhatsApp'a Bağlan",
+      "modalDescription": "WhatsApp uygulamanızdan Ayarlar > Bağlı Cihazlar'a gidip bu kodu okutun.",
+      "modalExpiry": "Kod {seconds} saniye içinde yenilenecek.",
+      "modalDemoNote": "Demo QR kodu — gerçek bir WhatsApp oturumu başlatmaz.",
+      "modalDemoConnect": "Demo: Bağlandı Olarak İşaretle",
+      "toastConnected": "WhatsApp bağlantısı etkinleştirildi."
+    },
+    "leadSearch": {
+      "title": "B2B Lead Search Entegrasyonu",
+      "description": "AI destekli yatırım ve gayrimenkul eşleştirme motoru, ek kurulum gerektirmeden hazır.",
+      "serviceName": "Dahili FOREM B2B Arama Servisi",
+      "active": "Aktif"
+    }
+  }
+}

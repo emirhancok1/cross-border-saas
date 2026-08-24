@@ -2,13 +2,15 @@
 
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
+import { getTranslations } from "next-intl/server"
 
 import { errorMessage } from "@/lib/actions/form-errors"
 import { prisma } from "@/lib/prisma"
-import { investmentOpportunitySchema } from "@/lib/validations"
+import { createInvestmentOpportunitySchema } from "@/lib/validations"
 
-function parseInvestmentForm(formData: FormData) {
-  return investmentOpportunitySchema.safeParse({
+async function parseInvestmentForm(formData: FormData) {
+  const t = await getTranslations("Validation")
+  return createInvestmentOpportunitySchema(t).safeParse({
     title: formData.get("title"),
     type: formData.get("type"),
     country: formData.get("country"),
@@ -23,7 +25,7 @@ function parseInvestmentForm(formData: FormData) {
 }
 
 export async function createInvestmentOpportunity(formData: FormData) {
-  const parsed = parseInvestmentForm(formData)
+  const parsed = await parseInvestmentForm(formData)
 
   if (!parsed.success) {
     redirect(
@@ -57,7 +59,7 @@ export async function updateInvestmentOpportunity(
   id: string,
   formData: FormData
 ) {
-  const parsed = parseInvestmentForm(formData)
+  const parsed = await parseInvestmentForm(formData)
 
   if (!parsed.success) {
     redirect(

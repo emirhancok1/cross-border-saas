@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { getTranslations } from "next-intl/server"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -11,7 +12,7 @@ import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { Textarea } from "@/components/ui/textarea"
 import { LabeledSelect } from "@/components/dashboard/labeled-select"
-import { countries, countryLabels } from "@/lib/validations"
+import { countries } from "@/lib/validations"
 
 type CompanyOption = { id: string; name: string }
 type CompanyNeed = {
@@ -24,7 +25,7 @@ type CompanyNeed = {
   companyId: string
 }
 
-export function NeedForm({
+export async function NeedForm({
   action,
   companies,
   need,
@@ -35,10 +36,13 @@ export function NeedForm({
   need?: CompanyNeed
   error?: string
 }) {
+  const t = await getTranslations("Needs.form")
+  const tCommon = await getTranslations("Common")
+
   return (
     <Card className="max-w-xl">
       <CardHeader>
-        <CardTitle>{need ? "Edit company need" : "New company need"}</CardTitle>
+        <CardTitle>{need ? t("editTitle") : t("newTitle")}</CardTitle>
       </CardHeader>
       <CardContent>
         {error && (
@@ -48,24 +52,24 @@ export function NeedForm({
         )}
         <form action={action} className="flex flex-col gap-4">
           <div className="flex flex-col gap-2">
-            <Label htmlFor="title">Başlık</Label>
+            <Label htmlFor="title">{t("titleLabel")}</Label>
             <Input
               id="title"
               name="title"
               required
               defaultValue={need?.title}
-              placeholder="Almanya'da Lojistik Depo Arayışı"
+              placeholder={t("titlePlaceholder")}
             />
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="companyId">Şirket</Label>
+            <Label htmlFor="companyId">{t("company")}</Label>
             <LabeledSelect
               id="companyId"
               name="companyId"
               required
               defaultValue={need?.companyId}
-              placeholder="Şirket seçin"
+              placeholder={t("companyPlaceholder")}
               options={companies.map((company) => ({
                 value: company.id,
                 label: company.name,
@@ -75,34 +79,34 @@ export function NeedForm({
 
           <div className="grid grid-cols-2 gap-4">
             <div className="flex flex-col gap-2">
-              <Label htmlFor="targetCountry">Hedef Ülke</Label>
+              <Label htmlFor="targetCountry">{t("targetCountry")}</Label>
               <LabeledSelect
                 id="targetCountry"
                 name="targetCountry"
                 required
                 defaultValue={need?.targetCountry}
-                placeholder="Ülke seçin"
+                placeholder={t("targetCountryPlaceholder")}
                 options={countries.map((country) => ({
                   value: country,
-                  label: countryLabels[country],
+                  label: tCommon(`country.${country}`),
                 }))}
               />
             </div>
             <div className="flex flex-col gap-2">
-              <Label htmlFor="sector">Sektör</Label>
+              <Label htmlFor="sector">{t("sector")}</Label>
               <Input
                 id="sector"
                 name="sector"
                 required
                 defaultValue={need?.sector}
-                placeholder="Lojistik"
+                placeholder={t("sectorPlaceholder")}
               />
             </div>
           </div>
 
           <div className="grid grid-cols-2 gap-4">
             <div className="flex flex-col gap-2">
-              <Label htmlFor="budgetMin">Min. Bütçe</Label>
+              <Label htmlFor="budgetMin">{t("minBudget")}</Label>
               <Input
                 id="budgetMin"
                 name="budgetMin"
@@ -115,7 +119,7 @@ export function NeedForm({
               />
             </div>
             <div className="flex flex-col gap-2">
-              <Label htmlFor="budgetMax">Maks. Bütçe</Label>
+              <Label htmlFor="budgetMax">{t("maxBudget")}</Label>
               <Input
                 id="budgetMax"
                 name="budgetMax"
@@ -130,12 +134,12 @@ export function NeedForm({
           </div>
 
           <div className="flex flex-col gap-2">
-            <Label htmlFor="details">Detaylar</Label>
+            <Label htmlFor="details">{t("details")}</Label>
             <Textarea
               id="details"
               name="details"
               defaultValue={need?.details ?? ""}
-              placeholder="500-1000 m2 arası, otoyola yakın depo aranıyor."
+              placeholder={t("detailsPlaceholder")}
             />
           </div>
 
@@ -145,10 +149,10 @@ export function NeedForm({
               nativeButton={false}
               render={<Link href="/dashboard/needs" />}
             >
-              Cancel
+              {tCommon("cancel")}
             </Button>
             <Button type="submit">
-              {need ? "Save changes" : "Create need"}
+              {need ? t("saveButton") : t("createButton")}
             </Button>
           </div>
         </form>

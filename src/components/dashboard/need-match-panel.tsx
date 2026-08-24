@@ -2,19 +2,19 @@
 
 import { useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
+import { useLocale, useTranslations } from "next-intl"
 import { ChevronDown, Loader2, Sparkles } from "lucide-react"
 import { toast } from "sonner"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { InsufficientCreditsDialog } from "@/components/dashboard/insufficient-credits-dialog"
+import { toIntlLocale } from "@/i18n/date-format"
+import { isLocale } from "@/i18n/locales"
 import { cn } from "@/lib/utils"
-import {
-  countryLabels,
-  investmentTypeLabels,
-  type countries,
-  type investmentTypes,
-} from "@/lib/validations"
+import type { countries, investmentTypes } from "@/lib/validations"
 
 export type Match = {
   id: string
@@ -36,10 +36,6 @@ export type Match = {
   }
 }
 
-const priceFormatter = new Intl.NumberFormat("tr-TR", {
-  maximumFractionDigits: 0,
-})
-
 function scoreTone(score: number) {
   if (score >= 80) {
     return "border-transparent bg-emerald-500 text-white dark:bg-emerald-600"
@@ -57,10 +53,20 @@ export function NeedMatchPanel({
   needId: string
   cachedMatches: Match[]
 }) {
+  const t = useTranslations("Needs.match")
+  const tCommon = useTranslations("Common")
+  const localeValue = useLocale()
+  const router = useRouter()
+  const priceFormatter = new Intl.NumberFormat(
+    toIntlLocale(isLocale(localeValue) ? localeValue : "tr"),
+    { maximumFractionDigits: 0 }
+  )
+
   const [isLoading, setIsLoading] = useState(false)
   const [matches, setMatches] = useState<Match[]>(cachedMatches)
   const [expandedId, setExpandedId] = useState<string | null>(null)
   const [hasRun, setHasRun] = useState(cachedMatches.length > 0)
+  const [showCreditsDialog, setShowCreditsDialog] = useState(false)
 
   async function runMatch() {
     setIsLoading(true)
@@ -73,18 +79,23 @@ export function NeedMatchPanel({
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.error ?? "AI eşleştirme başarısız oldu.")
+        if (data.code === "INSUFFICIENT_CREDITS") {
+          setShowCreditsDialog(true)
+          return
+        }
+        throw new Error(data.error ?? t("toastFailed"))
       }
 
       setMatches(data.matches)
       setHasRun(true)
       toast.success(
         data.matches.length > 0
-          ? `${data.matches.length} eşleşme bulundu`
-          : "Uygun eşleşme bulunamadı"
+          ? t("toastFound", { count: data.matches.length })
+          : t("toastNotFound")
       )
+      router.refresh()
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "AI eşleştirme başarısız oldu.")
+      toast.error(error instanceof Error ? error.message : t("toastFailed"))
     } finally {
       setIsLoading(false)
     }
@@ -92,6 +103,10 @@ export function NeedMatchPanel({
 
   return (
     <div className="flex flex-col gap-3">
+      <InsufficientCreditsDialog
+        open={showCreditsDialog}
+        onOpenChange={setShowCreditsDialog}
+      />
       <Button
         onClick={runMatch}
         disabled={isLoading}
@@ -100,13 +115,11 @@ export function NeedMatchPanel({
         className="self-start"
       >
         {isLoading ? <Loader2 className="animate-spin" /> : <Sparkles />}
-        AI ile Yatırım/Gayrimenkul Eşleştir
+        {t("button")}
       </Button>
 
       {hasRun && matches.length === 0 && !isLoading && (
-        <p className="text-xs text-muted-foreground">
-          Şu anda uygun bir yatırım/gayrimenkul fırsatı bulunamadı.
-        </p>
+        <p className="text-xs text-muted-foreground">{t("noneFound")}</p>
       )}
 
       {matches.length > 0 && (
@@ -136,8 +149,8 @@ export function NeedMatchPanel({
                         {match.opportunity.title}
                       </span>
                       <span className="truncate text-xs text-muted-foreground">
-                        {investmentTypeLabels[match.opportunity.type]} ·{" "}
-                        {countryLabels[match.opportunity.country]}
+                        {tCommon(`investmentType.${match.opportunity.type}`)} ·{" "}
+                        {tCommon(`country.${match.opportunity.country}`)}
                       </span>
                     </div>
                   </div>
@@ -156,11 +169,11 @@ export function NeedMatchPanel({
                         href={`/dashboard/investments/${match.opportunity.id}/edit`}
                         className="font-medium hover:underline"
                       >
-                        Fırsatı görüntüle
+                        {t("viewOpportunity")}
                       </Link>
                       <span className="text-muted-foreground">
                         {priceFormatter.format(match.opportunity.price)} · %
-                        {match.opportunity.estimatedReturnPct} getiri
+                        {match.opportunity.estimatedReturnPct} {t("returnSuffix")}
                       </span>
                     </div>
 
@@ -182,16 +195,14 @@ export function NeedMatchPanel({
                     </Tabs>
 
                     <div className="rounded-md bg-muted/30 p-2.5">
-                      <span className="text-xs font-medium">Potansiyel Riskler</span>
+                      <span className="text-xs font-medium">{t("potentialRisks")}</span>
                       <p className="mt-1 text-sm text-muted-foreground">
                         {match.potentialRisks}
                       </p>
                     </div>
 
                     <div className="rounded-md bg-muted/30 p-2.5">
-                      <span className="text-xs font-medium">
-                        İlk Temasta Önerilen Aksiyon Planı
-                      </span>
+                      <span className="text-xs font-medium">{t("actionPlan")}</span>
                       <p className="mt-1 text-sm text-muted-foreground">
                         {match.actionPlan}
                       </p>

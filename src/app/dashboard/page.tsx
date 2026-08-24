@@ -1,4 +1,5 @@
 import { FolderKanban, Sparkles, TrendingUp, Users } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import { PipelineDistribution } from "@/components/dashboard/pipeline-distribution"
 import {
@@ -13,11 +14,37 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { prisma } from "@/lib/prisma"
+import { cn } from "@/lib/utils"
 import { leadStatuses } from "@/lib/validations"
+
+const accentStyles = {
+  indigo: {
+    glow: "bg-indigo-500/30",
+    badge: "bg-indigo-500/15 text-indigo-300 shadow-[0_0_15px_rgba(99,102,241,0.4)]",
+    trend: "text-emerald-400",
+  },
+  violet: {
+    glow: "bg-violet-500/30",
+    badge: "bg-violet-500/15 text-violet-300 shadow-[0_0_15px_rgba(139,92,246,0.4)]",
+    trend: "text-violet-400",
+  },
+  emerald: {
+    glow: "bg-emerald-500/30",
+    badge: "bg-emerald-500/15 text-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.4)]",
+    trend: "text-emerald-400",
+  },
+  pink: {
+    glow: "bg-pink-500/30",
+    badge: "bg-pink-500/15 text-pink-300 shadow-[0_0_15px_rgba(236,72,153,0.4)]",
+    trend: "text-violet-400",
+  },
+} as const
 
 export const dynamic = "force-dynamic"
 
 export default async function WorkspaceOverviewPage() {
+  const t = await getTranslations("Dashboard")
+
   const [
     projectCount,
     activeLeadCount,
@@ -75,7 +102,9 @@ export default async function WorkspaceOverviewPage() {
       leadId: lead.id,
       leadName: `${lead.firstName} ${lead.lastName ?? ""}`.trim(),
       companyName: lead.company.name,
-      detail: "Yeni lead eklendi",
+      companyCountry: lead.company.country,
+      status: lead.status,
+      detail: t("activity.newLeadDetail"),
       date: lead.createdAt,
     })),
     ...recentAnalyses.map((analysis) => ({
@@ -84,7 +113,9 @@ export default async function WorkspaceOverviewPage() {
       leadId: analysis.leadId,
       leadName: `${analysis.lead.firstName} ${analysis.lead.lastName ?? ""}`.trim(),
       companyName: analysis.lead.company.name,
-      detail: `AI analizi tamamlandı · Skor: ${analysis.score}`,
+      companyCountry: analysis.lead.company.country,
+      status: analysis.lead.status,
+      detail: t("activity.analysisDetail", { score: analysis.score }),
       date: analysis.createdAt,
     })),
   ]
@@ -93,56 +124,77 @@ export default async function WorkspaceOverviewPage() {
 
   const stats = [
     {
-      label: "Toplam Proje Sayısı",
+      label: t("stats.totalProjects"),
       value: projectCount,
       icon: FolderKanban,
+      accent: "indigo" as const,
     },
     {
-      label: "Toplam Aktif Lead Sayısı",
+      label: t("stats.activeLeads"),
       value: activeLeadCount,
       icon: Users,
+      accent: "violet" as const,
     },
     {
-      label: "Yüksek Skorlu Potansiyel Müşteriler",
+      label: t("stats.highScoreLeads"),
       value: highScoreLeadCount,
       icon: TrendingUp,
+      accent: "emerald" as const,
     },
     {
-      label: "Tamamlanan AI Analiz Sayısı",
+      label: t("stats.completedAnalyses"),
       value: totalAnalysisCount,
       icon: Sparkles,
+      accent: "pink" as const,
     },
   ]
 
   return (
     <div className="flex flex-col gap-6">
       <div>
-        <h1 className="text-2xl font-semibold">Workspace overview</h1>
-        <p className="text-sm text-muted-foreground">
-          A snapshot of this workspace&apos;s projects, companies, and leads.
-        </p>
+        <h1 className="text-2xl font-semibold">{t("title")}</h1>
+        <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
       </div>
 
       <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-        {stats.map((stat) => (
-          <Card key={stat.label}>
-            <CardHeader>
-              <div className="flex items-center justify-between gap-2">
-                <CardDescription>{stat.label}</CardDescription>
-                <stat.icon className="size-4 shrink-0 text-muted-foreground" />
-              </div>
-              <CardTitle className="text-3xl">{stat.value}</CardTitle>
-            </CardHeader>
-          </Card>
-        ))}
+        {stats.map((stat) => {
+          const accent = accentStyles[stat.accent]
+          return (
+            <Card key={stat.label} className="relative overflow-hidden">
+              <div
+                className={cn(
+                  "pointer-events-none absolute -top-10 -right-10 size-32 rounded-full blur-[60px]",
+                  accent.glow
+                )}
+              />
+              <CardHeader className="relative">
+                <div className="flex items-center justify-between gap-2">
+                  <CardDescription>{stat.label}</CardDescription>
+                  <span
+                    className={cn(
+                      "flex size-9 shrink-0 items-center justify-center rounded-xl",
+                      accent.badge
+                    )}
+                  >
+                    <stat.icon className="size-4" />
+                  </span>
+                </div>
+                <div className="mt-1 flex items-center gap-2">
+                  <CardTitle className="text-4xl font-bold tracking-tight tabular-nums">
+                    {stat.value}
+                  </CardTitle>
+                  <TrendingUp className={cn("size-4 shrink-0", accent.trend)} />
+                </div>
+              </CardHeader>
+            </Card>
+          )
+        })}
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Pipeline Durum Dağılımı</CardTitle>
-          <CardDescription>
-            Lead&apos;lerin pipeline aşamalarına göre dağılımı.
-          </CardDescription>
+          <CardTitle>{t("pipeline.title")}</CardTitle>
+          <CardDescription>{t("pipeline.subtitle")}</CardDescription>
         </CardHeader>
         <CardContent>
           <PipelineDistribution counts={statusCounts} />
@@ -151,10 +203,8 @@ export default async function WorkspaceOverviewPage() {
 
       <Card>
         <CardHeader>
-          <CardTitle>Son Aktiviteler</CardTitle>
-          <CardDescription>
-            Son eklenen lead&apos;ler ve tamamlanan AI analizleri.
-          </CardDescription>
+          <CardTitle>{t("activity.title")}</CardTitle>
+          <CardDescription>{t("activity.subtitle")}</CardDescription>
         </CardHeader>
         <RecentActivity items={activity} />
       </Card>

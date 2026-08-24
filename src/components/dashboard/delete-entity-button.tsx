@@ -1,6 +1,7 @@
 "use client"
 
 import { useTransition } from "react"
+import { useTranslations } from "next-intl"
 import { Trash2 } from "lucide-react"
 import { toast } from "sonner"
 
@@ -26,6 +27,7 @@ export function DeleteEntityButton({
   entityLabel: string
 }) {
   const [isPending, startTransition] = useTransition()
+  const t = useTranslations("Common")
 
   return (
     <AlertDialog>
@@ -33,27 +35,25 @@ export function DeleteEntityButton({
         className={cn(buttonVariants({ variant: "ghost", size: "icon-sm" }))}
       >
         <Trash2 />
-        <span className="sr-only">Delete {entityLabel}</span>
+        <span className="sr-only">{t("delete.srLabel", { entity: entityLabel })}</span>
       </AlertDialogTrigger>
       <AlertDialogContent>
         <AlertDialogHeader>
-          <AlertDialogTitle>Delete {entityLabel}?</AlertDialogTitle>
-          <AlertDialogDescription>
-            This action cannot be undone.
-          </AlertDialogDescription>
+          <AlertDialogTitle>{t("delete.title", { entity: entityLabel })}</AlertDialogTitle>
+          <AlertDialogDescription>{t("delete.description")}</AlertDialogDescription>
         </AlertDialogHeader>
         <AlertDialogFooter>
-          <AlertDialogCancel>Cancel</AlertDialogCancel>
+          <AlertDialogCancel>{t("cancel")}</AlertDialogCancel>
           <AlertDialogAction
             disabled={isPending}
             onClick={() => {
               startTransition(async () => {
                 await action()
-                toast.success(`${entityLabel} deleted`)
+                toast.success(t("delete.toastSuccess", { entity: entityLabel }))
               })
             }}
           >
-            Delete
+            {t("delete.confirm")}
           </AlertDialogAction>
         </AlertDialogFooter>
       </AlertDialogContent>

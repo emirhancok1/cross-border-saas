@@ -1,16 +1,18 @@
 "use server"
 
 import { revalidatePath } from "next/cache"
+import { getTranslations } from "next-intl/server"
 
 import { prisma } from "@/lib/prisma"
-import { communicationSchema } from "@/lib/validations"
+import { createCommunicationSchema } from "@/lib/validations"
 
 export async function createCommunication(input: {
   leadId: string
   type: string
   content: string
 }) {
-  const parsed = communicationSchema.safeParse(input)
+  const t = await getTranslations("Validation")
+  const parsed = createCommunicationSchema(t).safeParse(input)
 
   if (!parsed.success) {
     return {

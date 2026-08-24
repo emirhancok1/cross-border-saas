@@ -1,4 +1,5 @@
 import Link from "next/link"
+import { getTranslations } from "next-intl/server"
 
 import { Button } from "@/components/ui/button"
 import {
@@ -10,7 +11,7 @@ import {
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { LabeledSelect } from "@/components/dashboard/labeled-select"
-import { leadStatuses, leadStatusLabels } from "@/lib/validations"
+import { leadStatuses } from "@/lib/validations"
 
 type CompanyOption = { id: string; name: string }
 type Lead = {
@@ -22,7 +23,7 @@ type Lead = {
   companyId: string
 }
 
-export function LeadForm({
+export async function LeadForm({
   action,
   companies,
   lead,
@@ -33,10 +34,13 @@ export function LeadForm({
   lead?: Lead
   error?: string
 }) {
+  const t = await getTranslations("Leads.form")
+  const tCommon = await getTranslations("Common")
+
   return (
     <Card className="max-w-xl">
       <CardHeader>
-        <CardTitle>{lead ? "Edit lead" : "New lead"}</CardTitle>
+        <CardTitle>{lead ? t("editTitle") : t("newTitle")}</CardTitle>
       </CardHeader>
       <CardContent>
         {error && (
@@ -47,53 +51,53 @@ export function LeadForm({
         <form action={action} className="flex flex-col gap-4">
           <div className="grid grid-cols-2 gap-4">
             <div className="flex flex-col gap-2">
-              <Label htmlFor="firstName">First name</Label>
+              <Label htmlFor="firstName">{t("firstName")}</Label>
               <Input
                 id="firstName"
                 name="firstName"
                 required
                 defaultValue={lead?.firstName}
-                placeholder="Peter"
+                placeholder={t("firstNamePlaceholder")}
               />
             </div>
             <div className="flex flex-col gap-2">
-              <Label htmlFor="lastName">Last name</Label>
+              <Label htmlFor="lastName">{t("lastName")}</Label>
               <Input
                 id="lastName"
                 name="lastName"
                 defaultValue={lead?.lastName ?? ""}
-                placeholder="Gibbons"
+                placeholder={t("lastNamePlaceholder")}
               />
             </div>
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="email">Email</Label>
+            <Label htmlFor="email">{t("email")}</Label>
             <Input
               id="email"
               name="email"
               type="email"
               defaultValue={lead?.email ?? ""}
-              placeholder="peter@initech.com"
+              placeholder={t("emailPlaceholder")}
             />
           </div>
           <div className="flex flex-col gap-2">
-            <Label htmlFor="phone">Phone</Label>
+            <Label htmlFor="phone">{t("phone")}</Label>
             <Input
               id="phone"
               name="phone"
               defaultValue={lead?.phone ?? ""}
-              placeholder="+1 555 0100"
+              placeholder={t("phonePlaceholder")}
             />
           </div>
           <div className="grid grid-cols-2 gap-4">
             <div className="flex flex-col gap-2">
-              <Label htmlFor="companyId">Company</Label>
+              <Label htmlFor="companyId">{t("company")}</Label>
               <LabeledSelect
                 id="companyId"
                 name="companyId"
                 required
                 defaultValue={lead?.companyId}
-                placeholder="Select a company"
+                placeholder={t("companyPlaceholder")}
                 options={companies.map((company) => ({
                   value: company.id,
                   label: company.name,
@@ -101,16 +105,16 @@ export function LeadForm({
               />
             </div>
             <div className="flex flex-col gap-2">
-              <Label htmlFor="status">Status</Label>
+              <Label htmlFor="status">{t("status")}</Label>
               <LabeledSelect
                 id="status"
                 name="status"
                 required
                 defaultValue={lead?.status ?? "NEW"}
-                placeholder="Select a status"
+                placeholder={t("statusPlaceholder")}
                 options={leadStatuses.map((status) => ({
                   value: status,
-                  label: leadStatusLabels[status],
+                  label: tCommon(`leadStatus.${status}`),
                 }))}
               />
             </div>
@@ -121,9 +125,11 @@ export function LeadForm({
               nativeButton={false}
               render={<Link href="/dashboard/leads" />}
             >
-              Cancel
+              {tCommon("cancel")}
             </Button>
-            <Button type="submit">{lead ? "Save changes" : "Create lead"}</Button>
+            <Button type="submit">
+              {lead ? t("saveButton") : t("createButton")}
+            </Button>
           </div>
         </form>
       </CardContent>

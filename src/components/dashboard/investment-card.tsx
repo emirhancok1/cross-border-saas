@@ -1,21 +1,20 @@
 import Link from "next/link"
 import { Building2, MapPin } from "lucide-react"
+import { getLocale, getTranslations } from "next-intl/server"
 
 import { Badge } from "@/components/ui/badge"
 import { Button } from "@/components/ui/button"
 import { Card, CardContent, CardHeader } from "@/components/ui/card"
 import { DeleteEntityButton } from "@/components/dashboard/delete-entity-button"
 import { deleteInvestmentOpportunity } from "@/lib/actions/investments"
+import { toIntlLocale } from "@/i18n/date-format"
+import { isLocale } from "@/i18n/locales"
 import { cn } from "@/lib/utils"
-import {
-  countryLabels,
-  investmentTypeLabels,
-  opportunityStatusLabels,
-  riskLevelLabels,
-  type countries,
-  type investmentTypes,
-  type opportunityStatuses,
-  type riskLevels,
+import type {
+  countries,
+  investmentTypes,
+  opportunityStatuses,
+  riskLevels,
 } from "@/lib/validations"
 
 function riskTone(risk: string) {
@@ -27,10 +26,6 @@ function riskTone(risk: string) {
   }
   return "bg-destructive/15 text-destructive"
 }
-
-const priceFormatter = new Intl.NumberFormat("tr-TR", {
-  maximumFractionDigits: 0,
-})
 
 export type InvestmentCardData = {
   id: string
@@ -46,18 +41,26 @@ export type InvestmentCardData = {
   company: { name: string } | null
 }
 
-export function InvestmentCard({
+export async function InvestmentCard({
   investment,
 }: {
   investment: InvestmentCardData
 }) {
+  const t = await getTranslations("Investments.card")
+  const tCommon = await getTranslations("Common")
+  const localeValue = await getLocale()
+  const priceFormatter = new Intl.NumberFormat(
+    toIntlLocale(isLocale(localeValue) ? localeValue : "tr"),
+    { maximumFractionDigits: 0 }
+  )
+
   return (
     <Card>
       <CardHeader>
         <div className="flex items-start justify-between gap-2">
           <div className="flex flex-col gap-1">
             <Badge variant="secondary">
-              {investmentTypeLabels[investment.type]}
+              {tCommon(`investmentType.${investment.type}`)}
             </Badge>
             <h3 className="text-base font-medium leading-snug">
               {investment.title}
@@ -69,14 +72,14 @@ export function InvestmentCard({
               riskTone(investment.riskLevel)
             )}
           >
-            {riskLevelLabels[investment.riskLevel]} Risk
+            {t("risk", { level: tCommon(`riskLevel.${investment.riskLevel}`) })}
           </span>
         </div>
       </CardHeader>
       <CardContent className="flex flex-col gap-3">
         <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
           <MapPin className="size-3.5 shrink-0" />
-          {investment.location} · {countryLabels[investment.country]}
+          {investment.location} · {tCommon(`country.${investment.country}`)}
         </div>
         {investment.company && (
           <div className="flex items-center gap-1.5 text-sm text-muted-foreground">
@@ -86,13 +89,13 @@ export function InvestmentCard({
         )}
         <div className="flex items-end justify-between gap-2 pt-1">
           <div>
-            <p className="text-xs text-muted-foreground">Fiyat</p>
+            <p className="text-xs text-muted-foreground">{t("price")}</p>
             <p className="text-xl font-semibold">
               {priceFormatter.format(investment.price)}
             </p>
           </div>
           <div className="text-right">
-            <p className="text-xs text-muted-foreground">Tahmini Getiri</p>
+            <p className="text-xs text-muted-foreground">{t("estimatedReturn")}</p>
             <p className="text-xl font-semibold text-emerald-600 dark:text-emerald-400">
               %{investment.estimatedReturnPct}
             </p>
@@ -100,7 +103,7 @@ export function InvestmentCard({
         </div>
         <div className="flex items-center justify-between border-t pt-3">
           <Badge variant="outline">
-            {opportunityStatusLabels[investment.status]}
+            {tCommon(`opportunityStatus.${investment.status}`)}
           </Badge>
           <div className="flex gap-1">
             <Button
@@ -111,7 +114,7 @@ export function InvestmentCard({
                 <Link href={`/dashboard/investments/${investment.id}/edit`} />
               }
             >
-              Edit
+              {tCommon("edit")}
             </Button>
             <DeleteEntityButton
               entityLabel={investment.title}

@@ -1,0 +1,385 @@
+{
+  "Sidebar": {
+    "platform": "Plattform",
+    "workspace": "Workspace",
+    "projects": "Projekte",
+    "companies": "Unternehmen",
+    "leads": "Leads",
+    "pipeline": "Pipeline",
+    "inbox": "Posteingang",
+    "investments": "Investitionen & Immobilien",
+    "needs": "Unternehmensbedarf",
+    "workspaceLabel": "Workspace",
+    "workspacesGroupLabel": "Workspaces",
+    "addWorkspace": "Workspace hinzufügen",
+    "account": "Konto",
+    "settings": "Einstellungen",
+    "logout": "Abmelden"
+  },
+  "LanguageSwitcher": {
+    "label": "Sprache"
+  },
+  "Dashboard": {
+    "title": "Workspace-Übersicht",
+    "subtitle": "Ein Überblick über die Projekte, Unternehmen und Leads dieses Workspaces.",
+    "stats": {
+      "totalProjects": "Anzahl Projekte",
+      "activeLeads": "Aktive Leads gesamt",
+      "highScoreLeads": "Potenzielle Kunden mit hoher Bewertung",
+      "completedAnalyses": "Abgeschlossene KI-Analysen"
+    },
+    "pipeline": {
+      "title": "Pipeline-Verteilung",
+      "subtitle": "Verteilung der Leads nach Pipeline-Phase.",
+      "empty": "Noch keine Leads in der Pipeline."
+    },
+    "activity": {
+      "title": "Letzte Aktivitäten",
+      "subtitle": "Zuletzt hinzugefügte Leads und abgeschlossene KI-Analysen.",
+      "empty": "Noch keine Aktivität.",
+      "columnType": "Typ",
+      "columnLead": "Lead",
+      "columnDetail": "Detail",
+      "columnDate": "Datum",
+      "newLeadBadge": "Neuer Lead",
+      "aiAnalysisBadge": "KI-Analyse",
+      "newLeadDetail": "Neuer Lead hinzugefügt",
+      "analysisDetail": "KI-Analyse abgeschlossen · Score: {score}"
+    }
+  },
+  "Common": {
+    "leadStatus": {
+      "NEW": "Neu",
+      "RESEARCHING": "In Recherche",
+      "CONTACTED": "Kontaktiert",
+      "QUALIFIED": "Qualifiziert",
+      "CLOSED": "Abgeschlossen"
+    },
+    "communicationType": {
+      "EMAIL": "E-Mail",
+      "WHATSAPP": "WhatsApp",
+      "LINKEDIN": "LinkedIn"
+    },
+    "sentiment": {
+      "POSITIVE": "Positiv",
+      "NEUTRAL": "Neutral",
+      "NEGATIVE": "Negativ"
+    },
+    "replyLanguage": {
+      "tr": "Türkçe",
+      "de": "Deutsch",
+      "en": "English"
+    },
+    "country": {
+      "TR": "Türkei",
+      "DE": "Deutschland"
+    },
+    "investmentType": {
+      "B2B_PARTNERSHIP": "B2B-Partnerschaft",
+      "DISTRIBUTORSHIP": "Vertriebspartnerschaft",
+      "COMPANY_ACQUISITION": "Unternehmenskauf",
+      "REAL_ESTATE": "Immobilie"
+    },
+    "riskLevel": {
+      "LOW": "Niedrig",
+      "MEDIUM": "Mittel",
+      "HIGH": "Hoch"
+    },
+    "opportunityStatus": {
+      "ACTIVE": "Aktiv",
+      "MATCHED": "Zugeordnet",
+      "CLOSED": "Abgeschlossen"
+    },
+    "edit": "Bearbeiten",
+    "cancel": "Abbrechen",
+    "delete": {
+      "title": "{entity} löschen?",
+      "description": "Diese Aktion kann nicht rückgängig gemacht werden.",
+      "srLabel": "{entity} löschen",
+      "confirm": "Löschen",
+      "toastSuccess": "{entity} gelöscht"
+    }
+  },
+  "Leads": {
+    "title": "Leads",
+    "subtitle": "Leads, die für Unternehmen in diesem Workspace erfasst wurden.",
+    "newButton": "Neuer Lead",
+    "empty": "Noch keine Leads.",
+    "table": {
+      "name": "Name",
+      "company": "Unternehmen",
+      "email": "E-Mail",
+      "status": "Status"
+    },
+    "form": {
+      "newTitle": "Neuer Lead",
+      "editTitle": "Lead bearbeiten",
+      "firstName": "Vorname",
+      "firstNamePlaceholder": "Peter",
+      "lastName": "Nachname",
+      "lastNamePlaceholder": "Gibbons",
+      "email": "E-Mail",
+      "emailPlaceholder": "peter@initech.com",
+      "phone": "Telefon",
+      "phonePlaceholder": "+49 30 0000 0000",
+      "company": "Unternehmen",
+      "companyPlaceholder": "Unternehmen auswählen",
+      "status": "Status",
+      "statusPlaceholder": "Status auswählen",
+      "createButton": "Lead erstellen",
+      "saveButton": "Änderungen speichern"
+    }
+  },
+  "Pipeline": {
+    "title": "Pipeline",
+    "subtitle": "Leads zwischen den Phasen verschieben, um den Status zu aktualisieren.",
+    "newButton": "Neuer Lead",
+    "noLeads": "Keine Leads",
+    "editSr": "Lead bearbeiten"
+  },
+  "Companies": {
+    "title": "Unternehmen",
+    "subtitle": "Unternehmen, die in den Projekten dieses Workspaces erfasst sind.",
+    "newButton": "Neues Unternehmen",
+    "empty": "Noch keine Unternehmen.",
+    "table": {
+      "name": "Name",
+      "domain": "Domain",
+      "industry": "Branche",
+      "project": "Projekt",
+      "leads": "Leads"
+    },
+    "form": {
+      "newTitle": "Neues Unternehmen",
+      "editTitle": "Unternehmen bearbeiten",
+      "name": "Firmenname",
+      "namePlaceholder": "Globex Corporation",
+      "domain": "Domain",
+      "domainPlaceholder": "globex.com",
+      "industry": "Branche",
+      "industryPlaceholder": "Produktion",
+      "project": "Projekt",
+      "projectPlaceholder": "Projekt auswählen",
+      "createButton": "Unternehmen erstellen",
+      "saveButton": "Änderungen speichern"
+    }
+  },
+  "Projects": {
+    "title": "Projekte",
+    "subtitle": "Projekte in diesem Workspace.",
+    "empty": "Noch keine Projekte."
+  },
+  "Investments": {
+    "title": "Investitionen & Immobilien",
+    "subtitle": "Investitions- und Immobilienchancen zwischen der Türkei und Deutschland.",
+    "newButton": "Neue Gelegenheit",
+    "empty": "Keine Gelegenheit entspricht den Filtern.",
+    "filters": {
+      "country": "Land",
+      "all": "Alle",
+      "sector": "Branche",
+      "sectorPlaceholder": "Maschinenbau, Immobilien…",
+      "minPrice": "Min. Preis",
+      "maxPrice": "Max. Preis",
+      "maxPricePlaceholder": "Unbegrenzt",
+      "minReturn": "Min. Rendite (%)",
+      "apply": "Filtern",
+      "clear": "Zurücksetzen"
+    },
+    "card": {
+      "price": "Preis",
+      "estimatedReturn": "Geschätzte Rendite",
+      "risk": "Risiko: {level}"
+    },
+    "form": {
+      "newTitle": "Neue Investition / Immobilie",
+      "editTitle": "Investitionschance bearbeiten",
+      "titleLabel": "Titel",
+      "titlePlaceholder": "Bayerische Maschinenbau – Vertriebschance",
+      "type": "Investitionsart",
+      "typePlaceholder": "Art auswählen",
+      "country": "Land",
+      "countryPlaceholder": "Land auswählen",
+      "sector": "Branche",
+      "sectorPlaceholder": "Maschinenbau",
+      "price": "Preis",
+      "estimatedReturn": "Geschätzte Miete/Rendite (%)",
+      "riskLevel": "Risikoanalyse",
+      "riskLevelPlaceholder": "Risikostufe auswählen",
+      "status": "Status",
+      "statusPlaceholder": "Status auswählen",
+      "location": "Region / Standort",
+      "locationPlaceholder": "München, Bayern",
+      "company": "Zugehöriges Unternehmen (optional)",
+      "companyPlaceholder": "Unternehmen auswählen",
+      "companyNone": "Kein Unternehmen (eigenständige Chance)",
+      "createButton": "Gelegenheit erstellen",
+      "saveButton": "Änderungen speichern"
+    },
+    "report": {
+      "title": "KI-Finanzanalysebericht",
+      "subtitle": "Regionale Vorteile, ROI-Bewertung und Investorenzusammenfassung in 3 Sprachen.",
+      "downloadPdf": "Als PDF herunterladen",
+      "generateButton": "KI-Finanzanalysebericht erstellen",
+      "generatedAt": "Erstellt: {date}",
+      "regionalAdvantages": "Regionale Vorteile",
+      "roiAssessment": "Abschreibung / ROI-Bewertung",
+      "investorSummaryTitle": "Zusammenfassung für Investorenpräsentation",
+      "summaryTr": "Türkische Zusammenfassung",
+      "summaryDe": "Deutsche Zusammenfassung",
+      "summaryEn": "English Summary",
+      "copy": "Kopieren",
+      "copied": "Kopiert",
+      "copySrLabel": "Kopieren: {label}",
+      "toastSuccess": "KI-Finanzanalysebericht erstellt",
+      "toastFailed": "Bericht konnte nicht erstellt werden.",
+      "copyFailed": "Konnte nicht in die Zwischenablage kopiert werden."
+    }
+  },
+  "Needs": {
+    "title": "Unternehmensbedarf",
+    "subtitle": "Bedarfskarten, nach denen Unternehmen suchen (Lager, Vertrieb, Partner…).",
+    "newButton": "Neuer Bedarf",
+    "empty": "Noch keine Bedarfskarte hinzugefügt.",
+    "card": {
+      "sector": "Branche",
+      "budget": "Budget"
+    },
+    "form": {
+      "newTitle": "Neuer Unternehmensbedarf",
+      "editTitle": "Unternehmensbedarf bearbeiten",
+      "titleLabel": "Titel",
+      "titlePlaceholder": "Suche nach Logistiklager in Deutschland",
+      "company": "Unternehmen",
+      "companyPlaceholder": "Unternehmen auswählen",
+      "targetCountry": "Zielland",
+      "targetCountryPlaceholder": "Land auswählen",
+      "sector": "Branche",
+      "sectorPlaceholder": "Logistik",
+      "minBudget": "Min. Budget",
+      "maxBudget": "Max. Budget",
+      "details": "Details",
+      "detailsPlaceholder": "500–1000 m², in Autobahnnähe gesucht.",
+      "createButton": "Bedarf erstellen",
+      "saveButton": "Änderungen speichern"
+    },
+    "match": {
+      "button": "Mit KI Investition/Immobilie zuordnen",
+      "noneFound": "Derzeit keine passende Investitions-/Immobilienchance gefunden.",
+      "viewOpportunity": "Gelegenheit ansehen",
+      "returnSuffix": "Rendite",
+      "potentialRisks": "Potenzielle Risiken",
+      "actionPlan": "Empfohlener Aktionsplan für den Erstkontakt",
+      "toastFound": "{count} Übereinstimmungen gefunden",
+      "toastNotFound": "Keine passende Übereinstimmung gefunden",
+      "toastFailed": "KI-Zuordnung fehlgeschlagen."
+    }
+  },
+  "AiEnrich": {
+    "cardTitle": "AI Enriched Research",
+    "cardDescription": "Erstellt einen B2B-Eignungsscore, eine Zusammenfassung und einen Erstkontakt-Entwurf in 3 Sprachen.",
+    "runButton": "Mit KI analysieren & bewerten",
+    "scoreLabel": "B2B-Eignungsscore",
+    "summaryLabel": "KI-Zusammenfassung",
+    "actionLabel": "Empfohlene Aktion",
+    "draftsLabel": "Erstkontakt-Nachrichtenentwürfe",
+    "copyButton": "Kopieren",
+    "copiedButton": "Kopiert",
+    "lastAnalyzed": "Letzte Analyse {date}",
+    "toastSuccess": "KI-Analyse abgeschlossen",
+    "toastSuccessWithStatus": "KI-Analyse abgeschlossen — Status jetzt {status}",
+    "toastFailed": "KI-Analyse fehlgeschlagen.",
+    "copyFailed": "Konnte nicht in die Zwischenablage kopiert werden."
+  },
+  "Validation": {
+    "companyNameRequired": "Firmenname ist erforderlich",
+    "projectRequired": "Projekt ist erforderlich",
+    "firstNameRequired": "Vorname ist erforderlich",
+    "invalidEmail": "Gültige E-Mail-Adresse eingeben",
+    "companyRequired": "Unternehmen ist erforderlich",
+    "titleRequired": "Titel ist erforderlich",
+    "sectorRequired": "Branche ist erforderlich",
+    "pricePositive": "Preis muss eine positive Zahl sein",
+    "returnNonNegative": "Geschätzte Rendite darf nicht negativ sein",
+    "locationRequired": "Standort/Region ist erforderlich",
+    "minBudgetNonNegative": "Mindestbudget darf nicht negativ sein",
+    "maxBudgetNonNegative": "Höchstbudget darf nicht negativ sein",
+    "maxBudgetTooLow": "Höchstbudget darf nicht kleiner als Mindestbudget sein",
+    "leadRequired": "Lead ist erforderlich",
+    "messageContentRequired": "Nachrichteninhalt ist erforderlich"
+  },
+  "Inbox": {
+    "title": "Posteingang",
+    "subtitle": "Alle E-Mail-, WhatsApp- und LinkedIn-Konversationen mit Leads an einem Ort.",
+    "filterAll": "Alle Nachrichten",
+    "emptyConversations": "Keine Nachrichten für diesen Filter.",
+    "emptySelection": "Wähle links eine Konversation aus, um sie anzuzeigen.",
+    "sentPrefix": "Du: ",
+    "analyzeButton": "Mit KI analysieren",
+    "aiInsightsTitle": "AI Insights",
+    "quickActions": {
+      "quoteDe": "Angebot auf Deutsch erstellen",
+      "meeting": "Meeting anfragen",
+      "objection": "Einwand beantworten"
+    },
+    "composerPlaceholder": "Nachricht schreiben…",
+    "channelPlaceholder": "Kanal",
+    "languagePlaceholder": "Sprache",
+    "generateDraftButton": "KI-Antwortentwurf erstellen",
+    "sendButton": "Senden",
+    "toasts": {
+      "messageSent": "Nachricht gesendet",
+      "messageSendFailed": "Nachricht konnte nicht gesendet werden.",
+      "draftGenerated": "KI-Antwortentwurf erstellt",
+      "quickActionGenerated": "KI-Entwurf erstellt",
+      "draftFailed": "Antwortentwurf konnte nicht erstellt werden.",
+      "analysisComplete": "Nachricht analysiert",
+      "analysisFailed": "Nachricht konnte nicht analysiert werden."
+    },
+    "profile": {
+      "b2bScore": "B2B-Score",
+      "employeeRange": "Unternehmensgröße",
+      "industry": "Branche",
+      "country": "Land",
+      "aiEvaluation": "KI-Bewertung",
+      "noAnalysisYet": "Noch keine KI-Analyse durchgeführt.",
+      "viewProfile": "Lead-Profil ansehen",
+      "contactDetails": "Kontaktdaten",
+      "tags": "Tags"
+    }
+  },
+  "Settings": {
+    "title": "Integrationen",
+    "subtitle": "Verbinden Sie Ihre E-Mail-, WhatsApp- und B2B-Suchdienste mit FOREM CrossBorder.",
+    "email": {
+      "title": "E-Mail-Integration",
+      "description": "Verbinden Sie Ihr geschäftliches E-Mail-Konto, um Ihren Posteingang zu synchronisieren.",
+      "connectGoogle": "Mit Google Workspace verbinden",
+      "connectOutlook": "Mit Microsoft Outlook verbinden",
+      "connected": "Verbunden",
+      "disconnect": "Verbindung trennen",
+      "demoNote": "Demomodus: verbindet sich nicht mit einem echten Konto.",
+      "toastConnected": "{provider}-Verbindung aktiviert.",
+      "toastDisconnected": "{provider}-Verbindung getrennt."
+    },
+    "whatsapp": {
+      "title": "WhatsApp-Integration",
+      "description": "Verbinden Sie Ihr WhatsApp Business-Konto per QR-Code und verwalten Sie Nachrichten im Posteingang.",
+      "connectButton": "Mit WhatsApp-QR-Code verbinden",
+      "connected": "Verbunden",
+      "disconnect": "Verbindung trennen",
+      "modalTitle": "Mit WhatsApp verbinden",
+      "modalDescription": "Gehen Sie in der WhatsApp-App zu Einstellungen > Verknüpfte Geräte und scannen Sie diesen Code.",
+      "modalExpiry": "Code wird in {seconds} Sekunden erneuert.",
+      "modalDemoNote": "Demo-QR-Code — startet keine echte WhatsApp-Sitzung.",
+      "modalDemoConnect": "Demo: Als verbunden markieren",
+      "toastConnected": "WhatsApp-Verbindung aktiviert."
+    },
+    "leadSearch": {
+      "title": "B2B-Lead-Search-Integration",
+      "description": "Die KI-gestützte Investitions- und Immobilien-Matching-Engine ist ohne zusätzliche Einrichtung einsatzbereit.",
+      "serviceName": "Interner FOREM B2B-Suchdienst",
+      "active": "Aktiv"
+    }
+  }
+}

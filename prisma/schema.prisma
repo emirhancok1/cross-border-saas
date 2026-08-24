@@ -80,6 +80,11 @@ model Workspace {
   id                      String                  @id @default(cuid())
   name                    String
   slug                    String                  @unique
+  // SaaS usage-limit ("credit") balances. aiCredits gates single-entity AI
+  // actions (Lead Enrich); searchCredits gates AI search/matching actions
+  // (Investment/Real Estate matching against a candidate pool).
+  aiCredits               Int                     @default(100)
+  searchCredits           Int                     @default(500)
   createdAt               DateTime                @default(now())
   updatedAt               DateTime                @updatedAt
   members                 WorkspaceMember[]

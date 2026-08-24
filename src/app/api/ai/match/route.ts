@@ -3,6 +3,7 @@ import { NextResponse } from "next/server"
 import { z } from "zod"
 
 import { matchNeedToOpportunities } from "@/lib/ai-matching"
+import { consumeSearchCredit, InsufficientCreditsError, requireSearchCredit } from "@/lib/credits"
 import { prisma } from "@/lib/prisma"
 
 export const runtime = "nodejs"
@@ -25,6 +26,8 @@ export async function POST(request: Request) {
   const { needId } = parsed.data
 
   try {
+    const workspace = await requireSearchCredit()
+
     const need = await prisma.companyNeed.findUnique({
       where: { id: needId },
       include: { company: { select: { name: true } } },
@@ -97,6 +100,8 @@ export async function POST(request: Request) {
       orderBy: { matchScore: "desc" },
     })
 
+    await consumeSearchCredit(workspace.id)
+
     return NextResponse.json({
       matches: persistedMatches.map((match) => ({
         id: match.id,
@@ -125,6 +130,16 @@ export async function POST(request: Request) {
   } catch (error) {
     console.error("AI matching failed:", error)
 
+    if (error instanceof InsufficientCreditsError) {
+      return NextResponse.json(
+        {
+          error: "Krediniz bitti, paketinizi yükseltin.",
+          code: "INSUFFICIENT_CREDITS",
+          creditType: error.creditType,
+        },
+        { status: 402 }
+      )
+    }
     if (error instanceof Anthropic.AuthenticationError) {
       return NextResponse.json(
         { error: "Invalid or missing ANTHROPIC_API_KEY on the server." },

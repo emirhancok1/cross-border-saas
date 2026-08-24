@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { Plus } from "lucide-react"
+import { getTranslations } from "next-intl/server"
 
 import { Button } from "@/components/ui/button"
 import { Card, CardContent } from "@/components/ui/card"
@@ -22,6 +23,7 @@ export default async function InvestmentsPage({
     minReturn?: string
   }
 }) {
+  const t = await getTranslations("Investments")
   const where: Prisma.InvestmentOpportunityWhereInput = {}
 
   if (
@@ -64,17 +66,15 @@ export default async function InvestmentsPage({
     <div className="flex flex-col gap-4">
       <div className="flex items-center justify-between">
         <div>
-          <h1 className="text-2xl font-semibold">Investments &amp; Real Estate</h1>
-          <p className="text-sm text-muted-foreground">
-            Türkiye-Almanya yatırım ve gayrimenkul fırsatları.
-          </p>
+          <h1 className="text-2xl font-semibold">{t("title")}</h1>
+          <p className="text-sm text-muted-foreground">{t("subtitle")}</p>
         </div>
         <Button
           nativeButton={false}
           render={<Link href="/dashboard/investments/new" />}
         >
           <Plus />
-          New opportunity
+          {t("newButton")}
         </Button>
       </div>
 
@@ -91,7 +91,7 @@ export default async function InvestmentsPage({
       {investments.length === 0 ? (
         <Card>
           <CardContent className="py-12 text-center text-sm text-muted-foreground">
-            Filtrelere uyan fırsat bulunamadı.
+            {t("empty")}
           </CardContent>
         </Card>
       ) : (

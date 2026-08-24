@@ -1,10 +1,11 @@
 import Link from "next/link"
+import { getTranslations } from "next-intl/server"
 
 import { Button } from "@/components/ui/button"
 import { Input } from "@/components/ui/input"
 import { Label } from "@/components/ui/label"
 import { LabeledSelect } from "@/components/dashboard/labeled-select"
-import { countries, countryLabels } from "@/lib/validations"
+import { countries } from "@/lib/validations"
 
 export type InvestmentFilterValues = {
   country?: string
@@ -14,11 +15,14 @@ export type InvestmentFilterValues = {
   minReturn?: string
 }
 
-export function InvestmentFilters({
+export async function InvestmentFilters({
   values,
 }: {
   values: InvestmentFilterValues
 }) {
+  const t = await getTranslations("Investments.filters")
+  const tCommon = await getTranslations("Common")
+
   return (
     <form
       method="get"
@@ -26,37 +30,37 @@ export function InvestmentFilters({
     >
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="filter-country" className="text-xs">
-          Ülke
+          {t("country")}
         </Label>
         <LabeledSelect
           id="filter-country"
           name="country"
           defaultValue={values.country ?? "all"}
-          placeholder="Tümü"
+          placeholder={t("all")}
           options={[
-            { value: "all", label: "Tümü" },
+            { value: "all", label: t("all") },
             ...countries.map((country) => ({
               value: country,
-              label: countryLabels[country],
+              label: tCommon(`country.${country}`),
             })),
           ]}
         />
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="filter-sector" className="text-xs">
-          Sektör
+          {t("sector")}
         </Label>
         <Input
           id="filter-sector"
           name="sector"
           defaultValue={values.sector}
-          placeholder="Makine, Gayrimenkul…"
+          placeholder={t("sectorPlaceholder")}
           className="w-40"
         />
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="filter-minPrice" className="text-xs">
-          Min. Fiyat
+          {t("minPrice")}
         </Label>
         <Input
           id="filter-minPrice"
@@ -70,7 +74,7 @@ export function InvestmentFilters({
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="filter-maxPrice" className="text-xs">
-          Maks. Fiyat
+          {t("maxPrice")}
         </Label>
         <Input
           id="filter-maxPrice"
@@ -78,13 +82,13 @@ export function InvestmentFilters({
           type="number"
           min="0"
           defaultValue={values.maxPrice}
-          placeholder="Sınırsız"
+          placeholder={t("maxPricePlaceholder")}
           className="w-32"
         />
       </div>
       <div className="flex flex-col gap-1.5">
         <Label htmlFor="filter-minReturn" className="text-xs">
-          Min. Getiri (%)
+          {t("minReturn")}
         </Label>
         <Input
           id="filter-minReturn"
@@ -99,7 +103,7 @@ export function InvestmentFilters({
       </div>
       <div className="flex gap-2">
         <Button type="submit" variant="secondary">
-          Filtrele
+          {t("apply")}
         </Button>
         <Button
           type="button"
@@ -107,7 +111,7 @@ export function InvestmentFilters({
           nativeButton={false}
           render={<Link href="/dashboard/investments" />}
         >
-          Temizle
+          {t("clear")}
         </Button>
       </div>
     </form>

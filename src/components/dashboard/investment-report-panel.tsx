@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import { useLocale, useTranslations } from "next-intl"
 import { Check, Copy, FileDown, Loader2, Sparkles } from "lucide-react"
 import { toast } from "sonner"
 
@@ -13,6 +14,8 @@ import {
   CardTitle,
 } from "@/components/ui/card"
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
+import { toIntlLocale } from "@/i18n/date-format"
+import { isLocale } from "@/i18n/locales"
 
 type Report = {
   regionalAdvantages: string
@@ -43,12 +46,14 @@ function ReportSection({
   text,
   copyKey,
   copiedKey,
+  copySrLabel,
   onCopy,
 }: {
   label: string
   text: string
   copyKey: string
   copiedKey: string | null
+  copySrLabel: string
   onCopy: (key: string, text: string) => void
 }) {
   return (
@@ -57,7 +62,7 @@ function ReportSection({
         <span className="text-sm font-medium">{label}</span>
         <Button variant="ghost" size="icon-xs" onClick={() => onCopy(copyKey, text)}>
           {copiedKey === copyKey ? <Check /> : <Copy />}
-          <span className="sr-only">Kopyala: {label}</span>
+          <span className="sr-only">{copySrLabel}</span>
         </Button>
       </div>
       <p className="text-sm whitespace-pre-wrap text-muted-foreground">{text}</p>
@@ -74,6 +79,10 @@ export function InvestmentReportPanel({
   title: string
   cached: CachedReport
 }) {
+  const t = useTranslations("Investments.report")
+  const localeValue = useLocale()
+  const intlLocale = toIntlLocale(isLocale(localeValue) ? localeValue : "tr")
+
   const [isLoading, setIsLoading] = useState(false)
   const [report, setReport] = useState<Report | null>(fromCached(cached))
   const [generatedAt, setGeneratedAt] = useState<Date | null>(cached?.createdAt ?? null)
@@ -90,14 +99,14 @@ export function InvestmentReportPanel({
       const data = await response.json()
 
       if (!response.ok) {
-        throw new Error(data.error ?? "Rapor oluşturulamadı.")
+        throw new Error(data.error ?? t("toastFailed"))
       }
 
       setReport(data.report)
       setGeneratedAt(new Date(data.report.createdAt))
-      toast.success("AI Finansal Analiz Raporu oluşturuldu")
+      toast.success(t("toastSuccess"))
     } catch (error) {
-      toast.error(error instanceof Error ? error.message : "Rapor oluşturulamadı.")
+      toast.error(error instanceof Error ? error.message : t("toastFailed"))
     } finally {
       setIsLoading(false)
     }
@@ -109,7 +118,7 @@ export function InvestmentReportPanel({
       setCopiedKey(key)
       setTimeout(() => setCopiedKey((current) => (current === key ? null : current)), 1500)
     } catch {
-      toast.error("Panoya kopyalanamadı.")
+      toast.error(t("copyFailed"))
     }
   }
 
@@ -118,21 +127,19 @@ export function InvestmentReportPanel({
       <CardHeader>
         <div className="flex flex-col gap-3">
           <div>
-            <CardTitle>AI Finansal Analiz Raporu</CardTitle>
-            <CardDescription>
-              Bölgesel avantajlar, ROI değerlendirmesi ve 3 dilde yatırımcı sunum özeti.
-            </CardDescription>
+            <CardTitle>{t("title")}</CardTitle>
+            <CardDescription>{t("subtitle")}</CardDescription>
           </div>
           <div className="flex flex-wrap gap-2">
             {report && (
               <Button variant="outline" onClick={() => window.print()}>
                 <FileDown />
-                PDF olarak indir
+                {t("downloadPdf")}
               </Button>
             )}
             <Button onClick={generateReport} disabled={isLoading}>
               {isLoading ? <Loader2 className="animate-spin" /> : <Sparkles />}
-              AI Finansal Analiz Raporu Oluştur
+              {t("generateButton")}
             </Button>
           </div>
         </div>
@@ -144,30 +151,32 @@ export function InvestmentReportPanel({
               <h2 className="text-lg font-semibold">{title}</h2>
               {generatedAt && (
                 <p className="text-xs text-muted-foreground">
-                  Oluşturulma: {generatedAt.toLocaleString("tr-TR")}
+                  {t("generatedAt", { date: generatedAt.toLocaleString(intlLocale) })}
                 </p>
               )}
             </div>
 
             <ReportSection
-              label="Bölgesel Avantajlar"
+              label={t("regionalAdvantages")}
               text={report.regionalAdvantages}
               copyKey="regional"
               copiedKey={copiedKey}
+              copySrLabel={t("copySrLabel", { label: t("regionalAdvantages") })}
               onCopy={copyText}
             />
 
             <ReportSection
-              label="Amortisman / ROI Değerlendirmesi"
+              label={t("roiAssessment")}
               text={report.roiAssessment}
               copyKey="roi"
               copiedKey={copiedKey}
+              copySrLabel={t("copySrLabel", { label: t("roiAssessment") })}
               onCopy={copyText}
             />
 
             <div className="flex flex-col gap-2">
               <span className="text-sm font-medium">
-                Yatırımcı Sunumu İçin Özet Metin
+                {t("investorSummaryTitle")}
               </span>
               <Tabs defaultValue="tr">
                 <TabsList>
@@ -177,28 +186,31 @@ export function InvestmentReportPanel({
                 </TabsList>
                 <TabsContent value="tr">
                   <ReportSection
-                    label="Türkçe Özet"
+                    label={t("summaryTr")}
                     text={report.summary.tr}
                     copyKey="summary-tr"
                     copiedKey={copiedKey}
+                    copySrLabel={t("copySrLabel", { label: t("summaryTr") })}
                     onCopy={copyText}
                   />
                 </TabsContent>
                 <TabsContent value="de">
                   <ReportSection
-                    label="Deutsche Zusammenfassung"
+                    label={t("summaryDe")}
                     text={report.summary.de}
                     copyKey="summary-de"
                     copiedKey={copiedKey}
+                    copySrLabel={t("copySrLabel", { label: t("summaryDe") })}
                     onCopy={copyText}
                   />
                 </TabsContent>
                 <TabsContent value="en">
                   <ReportSection
-                    label="English Summary"
+                    label={t("summaryEn")}
                     text={report.summary.en}
                     copyKey="summary-en"
                     copiedKey={copiedKey}
+                    copySrLabel={t("copySrLabel", { label: t("summaryEn") })}
                     onCopy={copyText}
                   />
                 </TabsContent>

@@ -2,14 +2,16 @@
 
 import { revalidatePath } from "next/cache"
 import { redirect } from "next/navigation"
+import { getTranslations } from "next-intl/server"
 
 import { errorMessage } from "@/lib/actions/form-errors"
 import { prisma } from "@/lib/prisma"
-import { leadSchema } from "@/lib/validations"
+import { createLeadSchema } from "@/lib/validations"
 import type { LeadStatus } from "@/generated/prisma/enums"
 
-function parseLeadForm(formData: FormData) {
-  return leadSchema.safeParse({
+async function parseLeadForm(formData: FormData) {
+  const t = await getTranslations("Validation")
+  return createLeadSchema(t).safeParse({
     firstName: formData.get("firstName"),
     lastName: formData.get("lastName"),
     email: formData.get("email"),
@@ -20,7 +22,7 @@ function parseLeadForm(formData: FormData) {
 }
 
 export async function createLead(formData: FormData) {
-  const parsed = parseLeadForm(formData)
+  const parsed = await parseLeadForm(formData)
 
   if (!parsed.success) {
     redirect(`/dashboard/leads/new?error=${encodeURIComponent(errorMessage(parsed.error))}`)
@@ -43,7 +45,7 @@ export async function createLead(formData: FormData) {
 }
 
 export async function updateLead(id: string, formData: FormData) {
-  const parsed = parseLeadForm(formData)
+  const parsed = await parseLeadForm(formData)
 
   if (!parsed.success) {
     redirect(
