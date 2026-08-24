@@ -358,7 +358,7 @@
       "connectOutlook": "Mit Microsoft Outlook verbinden",
       "connected": "Verbunden",
       "disconnect": "Verbindung trennen",
-      "demoNote": "Demomodus: verbindet sich nicht mit einem echten Konto.",
+      "outlookDemoNote": "Microsoft Outlook: Demomodus, verbindet sich nicht mit einem echten Konto.",
       "toastConnected": "{provider}-Verbindung aktiviert.",
       "toastDisconnected": "{provider}-Verbindung getrennt."
     },

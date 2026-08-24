@@ -3,7 +3,6 @@
 import { useEffect, useState } from "react"
 import { useTranslations } from "next-intl"
 import { CheckCircle2, Loader2, MessageCircle, QrCode as QrCodeIcon } from "lucide-react"
-import QRCode from "qrcode"
 import { toast } from "sonner"
 
 import { buttonVariants } from "@/components/ui/button"
@@ -16,37 +15,41 @@ import {
 } from "@/components/ui/dialog"
 import { cn } from "@/lib/utils"
 
-const QR_TTL_SECONDS = 60
-
-function randomToken() {
-  return `forem-wa-demo-${Math.random().toString(36).slice(2, 10)}`
-}
+const POLL_INTERVAL_MS = 2000
 
 export function IntegrationWhatsAppCard() {
   const t = useTranslations("Settings.whatsapp")
   const [connected, setConnected] = useState(false)
   const [open, setOpen] = useState(false)
+  const [token, setToken] = useState<string | null>(null)
   const [qrDataUrl, setQrDataUrl] = useState<string | null>(null)
-  const [secondsLeft, setSecondsLeft] = useState(QR_TTL_SECONDS)
+  const [secondsLeft, setSecondsLeft] = useState(60)
+  const [demoConnecting, setDemoConnecting] = useState(false)
 
-  async function generateQr() {
-    const dataUrl = await QRCode.toDataURL(randomToken(), {
-      width: 220,
-      margin: 1,
-      color: { dark: "#1e1b4b", light: "#ffffff" },
-    })
-    setQrDataUrl(dataUrl)
-    setSecondsLeft(QR_TTL_SECONDS)
+  async function fetchQr() {
+    setQrDataUrl(null)
+    const response = await fetch("/api/whatsapp/qr")
+    const data = await response.json()
+    setToken(data.token)
+    setQrDataUrl(data.qrDataUrl)
+    setSecondsLeft(data.expiresInSeconds)
   }
 
+  // Fetch a fresh QR whenever the modal opens.
   useEffect(() => {
     if (!open) return
-    generateQr()
+    fetchQr()
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [open])
+
+  // Countdown; auto-regenerates the QR from the server once it expires.
+  useEffect(() => {
+    if (!open) return
     const interval = setInterval(() => {
       setSecondsLeft((current) => {
         if (current <= 1) {
-          generateQr()
-          return QR_TTL_SECONDS
+          fetchQr()
+          return 60
         }
         return current - 1
       })
@@ -55,15 +58,43 @@ export function IntegrationWhatsAppCard() {
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [open])
 
+  // Poll the real /api/whatsapp/status endpoint for a connection event.
+  useEffect(() => {
+    if (!open || !token) return
+    const interval = setInterval(async () => {
+      const response = await fetch(`/api/whatsapp/status?token=${token}`)
+      if (!response.ok) return
+      const data = await response.json()
+      if (data.status === "connected") {
+        setConnected(true)
+        setOpen(false)
+        toast.success(t("toastConnected"))
+      }
+    }, POLL_INTERVAL_MS)
+    return () => clearInterval(interval)
+  }, [open, token, t])
+
   function handleOpenChange(next: boolean) {
     setOpen(next)
-    if (!next) setQrDataUrl(null)
+    if (!next) {
+      setToken(null)
+      setQrDataUrl(null)
+    }
   }
 
-  function handleDemoConnect() {
-    setConnected(true)
-    setOpen(false)
-    toast.success(t("toastConnected"))
+  async function handleDemoConnect() {
+    if (!token) return
+    setDemoConnecting(true)
+    try {
+      await fetch("/api/whatsapp/connect", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ token }),
+      })
+      // The status poll above picks up the transition and closes the modal.
+    } finally {
+      setDemoConnecting(false)
+    }
   }
 
   return (
@@ -102,7 +133,8 @@ export function IntegrationWhatsAppCard() {
               <div className="flex flex-col items-center gap-3 py-2">
                 <div className="rounded-xl border border-slate-800 bg-white p-3">
                   {qrDataUrl ? (
-                    // Dynamically generated data URI — next/image doesn't apply here.
+                    // Server-generated data URI (/api/whatsapp/qr) — next/image
+                    // doesn't apply to a dynamically fetched data: URI.
                     // eslint-disable-next-line @next/next/no-img-element
                     <img
                       src={qrDataUrl}
@@ -125,8 +157,10 @@ export function IntegrationWhatsAppCard() {
                 <button
                   type="button"
                   onClick={handleDemoConnect}
-                  className="mt-1 text-xs font-medium text-violet-300 hover:underline"
+                  disabled={demoConnecting || !token}
+                  className="mt-1 flex items-center gap-1.5 text-xs font-medium text-violet-300 hover:underline disabled:opacity-60"
                 >
+                  {demoConnecting && <Loader2 className="size-3 animate-spin" />}
                   {t("modalDemoConnect")}
                 </button>
               </div>

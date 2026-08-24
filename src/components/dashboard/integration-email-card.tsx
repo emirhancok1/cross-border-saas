@@ -1,39 +1,37 @@
 "use client"
 
 import { useState } from "react"
+import { signIn, signOut, useSession } from "next-auth/react"
 import { useTranslations } from "next-intl"
 import { CheckCircle2, Loader2, Mail } from "lucide-react"
 import { toast } from "sonner"
 
 import { cn } from "@/lib/utils"
 
-type Provider = "google" | "outlook"
-
-const providers: { key: Provider; labelKey: "connectGoogle" | "connectOutlook"; name: string }[] = [
-  { key: "google", labelKey: "connectGoogle", name: "Google Workspace" },
-  { key: "outlook", labelKey: "connectOutlook", name: "Microsoft Outlook" },
-]
+type OutlookState = { connected: boolean; loading: boolean }
 
 export function IntegrationEmailCard() {
   const t = useTranslations("Settings.email")
-  const [connected, setConnected] = useState<Record<Provider, boolean>>({
-    google: false,
-    outlook: false,
+  const { data: session, status } = useSession()
+  const [outlook, setOutlook] = useState<OutlookState>({
+    connected: false,
+    loading: false,
   })
-  const [loading, setLoading] = useState<Provider | null>(null)
 
-  function toggle(provider: Provider, name: string) {
-    if (connected[provider]) {
-      setConnected((prev) => ({ ...prev, [provider]: false }))
-      toast.success(t("toastDisconnected", { provider: name }))
+  const googleConnected = status === "authenticated"
+  const googleLoading = status === "loading"
+
+  function toggleOutlook() {
+    if (outlook.connected) {
+      setOutlook({ connected: false, loading: false })
+      toast.success(t("toastDisconnected", { provider: "Microsoft Outlook" }))
       return
     }
-    setLoading(provider)
-    // Demo-only simulated handshake — no real OAuth app is configured.
+    setOutlook({ connected: false, loading: true })
+    // Demo-only simulated handshake — no Microsoft/Azure AD app is configured.
     setTimeout(() => {
-      setConnected((prev) => ({ ...prev, [provider]: true }))
-      setLoading(null)
-      toast.success(t("toastConnected", { provider: name }))
+      setOutlook({ connected: true, loading: false })
+      toast.success(t("toastConnected", { provider: "Microsoft Outlook" }))
     }, 800)
   }
 
@@ -50,43 +48,67 @@ export function IntegrationEmailCard() {
       </div>
 
       <div className="mt-5 flex flex-col gap-2.5">
-        {providers.map((provider) => {
-          const isConnected = connected[provider.key]
-          const isLoading = loading === provider.key
-          return (
-            <div
-              key={provider.key}
-              className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-white/5 px-4 py-3"
+        {/* Google Workspace — real NextAuth OAuth flow */}
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-white/5 px-4 py-3">
+          <div className="flex flex-col">
+            <span className="text-sm font-medium">Google Workspace</span>
+            {googleConnected && session?.user?.email && (
+              <span className="truncate text-xs text-muted-foreground">
+                {session.user.email}
+              </span>
+            )}
+          </div>
+          {googleConnected ? (
+            <button
+              type="button"
+              onClick={() => signOut({ callbackUrl: "/dashboard/settings" })}
+              className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 ring-1 ring-emerald-500/20 transition-colors hover:bg-emerald-500/20"
             >
-              <span className="text-sm font-medium">{provider.name}</span>
-              {isConnected ? (
-                <button
-                  type="button"
-                  onClick={() => toggle(provider.key, provider.name)}
-                  className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 ring-1 ring-emerald-500/20 transition-colors hover:bg-emerald-500/20"
-                >
-                  <CheckCircle2 className="size-3.5" />
-                  {t("connected")}
-                </button>
-              ) : (
-                <button
-                  type="button"
-                  onClick={() => toggle(provider.key, provider.name)}
-                  disabled={isLoading}
-                  className={cn(
-                    "ai-gradient-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-70"
-                  )}
-                >
-                  {isLoading && <Loader2 className="size-3.5 animate-spin" />}
-                  {t(provider.labelKey)}
-                </button>
+              <CheckCircle2 className="size-3.5" />
+              {t("connected")}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={() => signIn("google", { callbackUrl: "/dashboard/settings" })}
+              disabled={googleLoading}
+              className="ai-gradient-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-70"
+            >
+              {googleLoading && <Loader2 className="size-3.5 animate-spin" />}
+              {t("connectGoogle")}
+            </button>
+          )}
+        </div>
+
+        {/* Microsoft Outlook — demo toggle, no Azure AD app configured */}
+        <div className="flex items-center justify-between gap-3 rounded-xl border border-slate-800 bg-white/5 px-4 py-3">
+          <span className="text-sm font-medium">Microsoft Outlook</span>
+          {outlook.connected ? (
+            <button
+              type="button"
+              onClick={toggleOutlook}
+              className="flex items-center gap-1.5 rounded-full bg-emerald-500/10 px-3 py-1 text-xs font-medium text-emerald-300 ring-1 ring-emerald-500/20 transition-colors hover:bg-emerald-500/20"
+            >
+              <CheckCircle2 className="size-3.5" />
+              {t("connected")}
+            </button>
+          ) : (
+            <button
+              type="button"
+              onClick={toggleOutlook}
+              disabled={outlook.loading}
+              className={cn(
+                "ai-gradient-btn flex items-center gap-1.5 rounded-lg px-3 py-1.5 text-xs font-semibold disabled:opacity-70"
               )}
-            </div>
-          )
-        })}
+            >
+              {outlook.loading && <Loader2 className="size-3.5 animate-spin" />}
+              {t("connectOutlook")}
+            </button>
+          )}
+        </div>
       </div>
 
-      <p className="mt-3 text-xs text-muted-foreground/70">{t("demoNote")}</p>
+      <p className="mt-3 text-xs text-muted-foreground/70">{t("outlookDemoNote")}</p>
     </div>
   )
 }

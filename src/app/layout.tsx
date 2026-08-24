@@ -4,6 +4,7 @@ import { NextIntlClientProvider } from "next-intl";
 import { getLocale } from "next-intl/server";
 import "./globals.css";
 import { cn } from "@/lib/utils";
+import { SessionProvider } from "@/components/providers/session-provider";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import { Toaster } from "@/components/ui/sonner";
 
@@ -32,8 +33,10 @@ export default async function RootLayout({
     >
       <body className="antialiased">
         <NextIntlClientProvider>
-          <TooltipProvider>{children}</TooltipProvider>
-          <Toaster theme="dark" />
+          <SessionProvider>
+            <TooltipProvider>{children}</TooltipProvider>
+            <Toaster theme="dark" />
+          </SessionProvider>
         </NextIntlClientProvider>
       </body>
     </html>

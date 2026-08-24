@@ -358,7 +358,7 @@
       "connectOutlook": "Microsoft Outlook ile Bağlan",
       "connected": "Bağlandı",
       "disconnect": "Bağlantıyı Kes",
-      "demoNote": "Demo modu: gerçek bir hesaba bağlanmaz.",
+      "outlookDemoNote": "Microsoft Outlook: demo modu, gerçek bir hesaba bağlanmaz.",
       "toastConnected": "{provider} bağlantısı etkinleştirildi.",
       "toastDisconnected": "{provider} bağlantısı kesildi."
     },
